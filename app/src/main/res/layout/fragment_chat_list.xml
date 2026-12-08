@@ -12,12 +12,11 @@
         android:padding="20dp">
 
         <TextView
+            style="@style/Text.Dastak.ScreenTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Chats"
-            android:textColor="@color/dastak_text"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+            android:textColor="@color/dastak_text" />
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -33,13 +32,13 @@
 
         <TextView
             android:id="@+id/tv_empty"
+            style="@style/Text.Dastak.BodyText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:gravity="center"
             android:text="No chats yet. Join a group or find a student to message."
             android:textColor="@color/cm_text_muted"
-            android:textSize="14sp"
             android:visibility="gone" />
 
         <ProgressBar

@@ -23,13 +23,12 @@
             android:src="@drawable/ic_back" />
 
         <TextView
-            style="@style/Text.Dastak.Heading"
+            style="@style/Text.Dastak.SectionHeading"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Question"
-            android:textSize="17sp" />
+            android:text="Question" />
 
         <ImageButton
             android:id="@+id/btn_report_question"
@@ -62,14 +61,13 @@
 
                 <TextView
                     android:id="@+id/tv_topic"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_pill_tint"
-                    android:fontFamily="@font/poppins_medium"
                     android:paddingHorizontal="12dp"
                     android:paddingVertical="4dp"
-                    android:textColor="@color/dastak_green"
-                    android:textSize="12sp" />
+                    android:textColor="@color/dastak_green" />
 
                 <View
                     android:layout_width="0dp"
@@ -78,31 +76,28 @@
 
                 <TextView
                     android:id="@+id/tv_resolved"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_medium"
                     android:text="Resolved"
                     android:textColor="@color/dastak_green"
-                    android:textSize="12sp"
                     android:visibility="gone" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tv_title"
-                style="@style/Text.Dastak.Title"
+                style="@style/Text.Dastak.ScreenTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:textSize="20sp" />
+                android:layout_marginTop="10dp" />
 
             <TextView
                 android:id="@+id/tv_details"
-                style="@style/Text.Dastak"
+                style="@style/Text.Dastak.BodyText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:lineSpacingMultiplier="1.25"
-                android:textSize="14sp" />
+                android:lineSpacingMultiplier="1.25" />
 
             <LinearLayout
                 android:id="@+id/author_row"
@@ -118,21 +113,19 @@
 
                 <TextView
                     android:id="@+id/tv_author_avatar"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:background="@drawable/bg_circle_tint"
-                    android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:textColor="@color/dastak_green"
-                    android:textSize="11sp" />
+                    android:textColor="@color/dastak_green" />
 
                 <TextView
                     android:id="@+id/tv_author_meta"
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:textSize="12sp" />
+                    android:layout_marginStart="8dp" />
             </LinearLayout>
 
             <View
@@ -263,18 +256,15 @@
 
         <EditText
             android:id="@+id/et_answer"
+            style="@style/Text.Dastak.Input"
             android:layout_width="0dp"
             android:layout_height="52dp"
             android:layout_weight="1"
             android:background="@drawable/qa_bg_search"
-            android:fontFamily="@font/poppins"
             android:hint="Write an answer..."
             android:inputType="textCapSentences|textMultiLine"
             android:maxLines="3"
-            android:paddingHorizontal="18dp"
-            android:textColor="@color/dastak_ink"
-            android:textColorHint="@color/dastak_muted"
-            android:textSize="14sp" />
+            android:paddingHorizontal="18dp" />
 
         <ImageButton
             android:id="@+id/btn_send"

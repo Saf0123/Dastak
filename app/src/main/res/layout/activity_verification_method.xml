@@ -74,11 +74,10 @@
                     android:orientation="horizontal">
 
                     <TextView
-                        style="@style/Text.Dastak.Heading"
+                        style="@style/Text.Dastak.CardTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="University e-mail"
-                        android:textSize="15sp" />
+                        android:text="University e-mail" />
                     <TextView
                         style="@style/Text.Dastak.Label"
                         android:layout_width="wrap_content"
@@ -89,25 +88,22 @@
                         android:paddingTop="2dp"
                         android:paddingEnd="8dp"
                         android:paddingBottom="2dp"
-                        android:text="Fastest"
-                        android:textSize="11sp" />
+                        android:text="Fastest" />
                 </LinearLayout>
 
                 <TextView
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="We'll send a link to your registered e-mail. It must end with your university's domain."
-                    android:textSize="12sp" />
+                    android:text="We'll send a link to your registered e-mail. It must end with your university's domain." />
                 <TextView
                     android:id="@+id/emailHint"
-                    style="@style/Text.Dastak.Label"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:textColor="@color/dastak_error"
-                    android:textSize="12sp"
                     android:visibility="gone" />
             </LinearLayout>
 
@@ -158,20 +154,18 @@
                     android:orientation="horizontal">
 
                     <TextView
-                        style="@style/Text.Dastak.Heading"
+                        style="@style/Text.Dastak.CardTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Student ID"
-                        android:textSize="15sp" />
+                        android:text="Student ID" />
                 </LinearLayout>
 
                 <TextView
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Upload a photo of your student ID or admission letter. An admin will review it."
-                    android:textSize="12sp" />
+                    android:text="Upload a photo of your student ID or admission letter. An admin will review it." />
             </LinearLayout>
 
             <ImageView
@@ -204,8 +198,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="12dp"
             android:padding="8dp"
-            android:text="Skip for now"
-            android:textSize="14sp" />
+            android:text="Skip for now" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -229,7 +222,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:layout_weight="1"
-                android:fontFamily="@font/poppins"
                 android:text="Until you are verified, you can only read resource guides." />
         </LinearLayout>
 

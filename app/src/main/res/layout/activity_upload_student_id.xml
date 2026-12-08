@@ -58,13 +58,11 @@
                     app:tint="@color/dastak_green" />
 
                 <TextView
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.BodyText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Add a photo of your ID"
-                    android:textColor="@color/dastak_ink"
-                    android:textSize="13sp" />
+                    android:text="Add a photo of your ID" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/cameraButton"
@@ -116,18 +114,16 @@
                 android:orientation="vertical">
 
                 <TextView
-                    style="@style/Text.Dastak.Label"
+                    style="@style/Text.Dastak.BodyText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="student_id.jpg"
-                    android:textSize="13sp" />
+                    android:text="student_id.jpg" />
 
                 <TextView
                     android:id="@+id/fileSizeText"
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="11sp" />
+                    android:layout_height="wrap_content" />
             </LinearLayout>
 
             <TextView
@@ -160,13 +156,11 @@
                     app:tint="@color/dastak_green" />
 
                 <TextView
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.BodyText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:text="Name and university are clearly visible"
-                    android:textColor="@color/dastak_ink"
-                    android:textSize="13sp" />
+                    android:text="Name and university are clearly visible" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="match_parent"
@@ -183,13 +177,11 @@
                     app:tint="@color/dastak_green" />
 
                 <TextView
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.BodyText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:text="Photo is sharp and not cut off"
-                    android:textColor="@color/dastak_ink"
-                    android:textSize="13sp" />
+                    android:text="Photo is sharp and not cut off" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="match_parent"
@@ -206,13 +198,11 @@
                     app:tint="@color/dastak_green" />
 
                 <TextView
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.BodyText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:text="Your ID is deleted after review"
-                    android:textColor="@color/dastak_ink"
-                    android:textSize="13sp" />
+                    android:text="Your ID is deleted after review" />
             </LinearLayout>
         </LinearLayout>
 

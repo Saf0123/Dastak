@@ -24,13 +24,12 @@
             android:src="@drawable/ic_back" />
 
         <TextView
-            style="@style/Text.Dastak.Heading"
+            style="@style/Text.Dastak.SectionHeading"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Reports"
-            android:textSize="17sp" />
+            android:text="Reports" />
 
         <View
             android:layout_width="40dp"
@@ -92,7 +91,7 @@
 
         <TextView
             android:id="@+id/errorText"
-            style="@style/Text.Dastak.Body"
+            style="@style/Text.Dastak.BodyText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -109,12 +108,13 @@
 
     <TextView
         android:id="@+id/emptyText"
-        style="@style/Text.Dastak.Body"
+        style="@style/Text.Dastak.BodyText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:padding="32dp"
         android:text="No reports in this category."
+        android:textColor="@color/dastak_muted"
         android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView

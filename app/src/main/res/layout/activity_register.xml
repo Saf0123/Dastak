@@ -57,9 +57,9 @@
                 android:hint="Your full name"
                 android:inputType="textPersonName|textCapWords"
                 android:maxLines="1"
+                android:textAppearance="@style/Text.Dastak.Input"
                 android:textColor="@color/dastak_ink"
-                android:textColorHint="@color/dastak_hint"
-                android:textSize="14sp" />
+                android:textColorHint="@color/dastak_hint" />
         </com.google.android.material.textfield.TextInputLayout>
         <TextView
             style="@style/Text.Dastak.Label"
@@ -81,9 +81,9 @@
                 android:layout_height="wrap_content"
                 android:hint="Select your university"
                 android:inputType="none"
+                android:textAppearance="@style/Text.Dastak.Input"
                 android:textColor="@color/dastak_ink"
-                android:textColorHint="@color/dastak_hint"
-                android:textSize="14sp" />
+                android:textColorHint="@color/dastak_hint" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView
@@ -110,9 +110,9 @@
                 android:hint="you@university.ac.uk"
                 android:inputType="textEmailAddress"
                 android:maxLines="1"
+                android:textAppearance="@style/Text.Dastak.Input"
                 android:textColor="@color/dastak_ink"
-                android:textColorHint="@color/dastak_hint"
-                android:textSize="14sp" />
+                android:textColorHint="@color/dastak_hint" />
         </com.google.android.material.textfield.TextInputLayout>
         <TextView
             style="@style/Text.Dastak.Label"
@@ -139,9 +139,9 @@
                 android:hint="Create a password"
                 android:inputType="textPassword"
                 android:maxLines="1"
+                android:textAppearance="@style/Text.Dastak.Input"
                 android:textColor="@color/dastak_ink"
-                android:textColorHint="@color/dastak_hint"
-                android:textSize="14sp" />
+                android:textColorHint="@color/dastak_hint" />
         </com.google.android.material.textfield.TextInputLayout>
         <com.google.android.material.button.MaterialButton
             android:id="@+id/registerButton"
@@ -160,13 +160,12 @@
             android:visibility="gone" />
 
         <TextView
-            style="@style/Text.Dastak.Body"
+            style="@style/Text.Dastak.Caption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:gravity="center"
-            android:text="By continuing you agree to Dastak's community rules."
-            android:textSize="11sp" />
+            android:text="By continuing you agree to Dastak's community rules." />
 
         <Space
             android:layout_width="match_parent"

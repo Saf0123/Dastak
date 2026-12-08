@@ -23,13 +23,12 @@
             android:src="@drawable/ic_back" />
 
         <TextView
-            style="@style/Text.Dastak.Heading"
+            style="@style/Text.Dastak.SectionHeading"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Verification review"
-            android:textSize="17sp" />
+            android:text="Verification review" />
 
         <View
             android:layout_width="40dp"
@@ -139,10 +138,9 @@
 
                 <TextView
                     android:id="@+id/studentNameText"
-                    style="@style/Text.Dastak.Title"
+                    style="@style/Text.Dastak.ScreenTitle"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="20sp" />
+                    android:layout_height="wrap_content" />
 
                 <TextView
                     android:id="@+id/emailText"
@@ -175,11 +173,10 @@
 
                 <TextView
                     android:id="@+id/submittedText"
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:textSize="12sp" />
+                    android:layout_marginTop="6dp" />
             </LinearLayout>
 
             <TextView

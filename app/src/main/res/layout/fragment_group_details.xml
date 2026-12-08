@@ -22,13 +22,12 @@
             app:tint="@color/dastak_text" />
 
         <TextView
+            style="@style/Text.Dastak.SectionHeading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:text="Group"
-            android:textColor="@color/dastak_text"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textColor="@color/dastak_text" />
     </FrameLayout>
 
     <ScrollView
@@ -60,12 +59,11 @@
 
             <TextView
                 android:id="@+id/tv_group_name"
+                style="@style/Text.Dastak.ScreenTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:textColor="@color/dastak_text"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:textColor="@color/dastak_text" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -76,6 +74,7 @@
 
                 <TextView
                     android:id="@+id/tv_type_tag"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/cm_bg_tag"
@@ -83,8 +82,7 @@
                     android:paddingTop="3dp"
                     android:paddingEnd="10dp"
                     android:paddingBottom="3dp"
-                    android:textColor="@color/dastak_green"
-                    android:textSize="12sp" />
+                    android:textColor="@color/dastak_green" />
 
                 <LinearLayout
                     android:id="@+id/tv_joined_tag"
@@ -108,12 +106,12 @@
                         app:tint="@color/dastak_green" />
 
                     <TextView
+                        style="@style/Text.Dastak.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
                         android:text="Joined"
-                        android:textColor="@color/dastak_text"
-                        android:textSize="12sp" />
+                        android:textColor="@color/dastak_text" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -135,18 +133,17 @@
 
                     <TextView
                         android:id="@+id/tv_member_count"
+                        style="@style/Text.Dastak.ScreenTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/dastak_text"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/dastak_text" />
 
                     <TextView
+                        style="@style/Text.Dastak.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="members"
-                        android:textColor="@color/cm_text_muted"
-                        android:textSize="12sp" />
+                        android:textColor="@color/cm_text_muted" />
                 </LinearLayout>
 
                 <View
@@ -163,38 +160,36 @@
 
                     <TextView
                         android:id="@+id/tv_location"
+                        style="@style/Text.Dastak.ScreenTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/dastak_text"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/dastak_text" />
 
                     <TextView
                         android:id="@+id/tv_country"
+                        style="@style/Text.Dastak.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/cm_text_muted"
-                        android:textSize="12sp" />
+                        android:textColor="@color/cm_text_muted" />
                 </LinearLayout>
             </LinearLayout>
 
             <TextView
+                style="@style/Text.Dastak.SectionHeading"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:text="About this group"
-                android:textColor="@color/dastak_text"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textColor="@color/dastak_text" />
 
             <TextView
                 android:id="@+id/tv_about"
+                style="@style/Text.Dastak.BodyText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:lineSpacingExtra="3dp"
-                android:textColor="@color/cm_text_muted"
-                android:textSize="14sp" />
+                android:textColor="@color/cm_text_muted" />
         </LinearLayout>
     </ScrollView>
 
@@ -210,8 +205,7 @@
             android:layout_height="52dp"
             android:text="Open group chat"
             android:textAllCaps="false"
-        android:textStyle="bold"
-            android:textSize="15sp"
+            android:textAppearance="@style/Text.Dastak.ButtonText"
             app:backgroundTint="@color/dastak_green"
             app:cornerRadius="12dp"
             app:icon="@drawable/cm_ic_message"
@@ -223,8 +217,7 @@
             android:layout_height="52dp"
             android:text="Join group"
             android:textAllCaps="false"
-        android:textStyle="bold"
-            android:textSize="15sp"
+            android:textAppearance="@style/Text.Dastak.ButtonText"
             android:visibility="gone"
             app:backgroundTint="@color/dastak_green"
             app:cornerRadius="12dp" />
@@ -237,9 +230,8 @@
             android:layout_marginTop="12dp"
             android:text="Leave group"
             android:textAllCaps="false"
-        android:textStyle="bold"
+            android:textAppearance="@style/Text.Dastak.ButtonText"
             android:textColor="@color/dastak_error"
-            android:textSize="15sp"
             app:cornerRadius="12dp"
             app:strokeColor="@color/dastak_error"
             app:strokeWidth="1.5dp" />

@@ -23,13 +23,12 @@
             android:src="@drawable/ic_back" />
 
         <TextView
-            style="@style/Text.Dastak.Heading"
+            style="@style/Text.Dastak.SectionHeading"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Report details"
-            android:textSize="17sp" />
+            android:text="Report details" />
 
         <View
             android:layout_width="40dp"
@@ -128,25 +127,23 @@
 
                 <TextView
                     android:id="@+id/reasonText"
-                    style="@style/Text.Dastak.Heading"
+                    style="@style/Text.Dastak.CardTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
 
                 <TextView
                     android:id="@+id/reporterText"
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textSize="13sp" />
+                    android:layout_marginTop="4dp" />
 
                 <TextView
                     android:id="@+id/authorText"
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textSize="13sp" />
+                    android:layout_marginTop="2dp" />
             </LinearLayout>
 
             <TextView
@@ -184,7 +181,7 @@
 
                 <TextView
                     android:id="@+id/contentTitleText"
-                    style="@style/Text.Dastak.Heading"
+                    style="@style/Text.Dastak.CardTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="6dp"
@@ -192,10 +189,9 @@
 
                 <TextView
                     android:id="@+id/contentBodyText"
-                    style="@style/Text.Dastak"
+                    style="@style/Text.Dastak.BodyText"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textSize="14sp" />
+                    android:layout_height="wrap_content" />
 
                 <TextView
                     android:id="@+id/hiddenStateText"
@@ -229,7 +225,8 @@
                     android:gravity="top"
                     android:hint="Reason or note for audit trail"
                     android:inputType="textMultiLine|textCapSentences"
-                    android:minLines="2" />
+                    android:minLines="2"
+                    android:textAppearance="@style/Text.Dastak.Input" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <LinearLayout

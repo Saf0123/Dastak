@@ -15,13 +15,12 @@
 
         <TextView
             android:id="@+id/tv_avatar"
+            style="@style/Text.Dastak.Caption"
             android:layout_width="36dp"
             android:layout_height="36dp"
             android:background="@drawable/bg_circle_tint"
-            android:fontFamily="@font/poppins_semibold"
             android:gravity="center"
-            android:textColor="@color/dastak_green"
-            android:textSize="12sp" />
+            android:textColor="@color/dastak_green" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -38,10 +37,9 @@
 
                 <TextView
                     android:id="@+id/tv_author"
-                    style="@style/Text.Dastak.Label"
+                    style="@style/Text.Dastak.CardTitle"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="13sp" />
+                    android:layout_height="wrap_content" />
 
                 <ImageView
                     android:id="@+id/iv_verified"
@@ -55,10 +53,9 @@
 
             <TextView
                 android:id="@+id/tv_time"
-                style="@style/Text.Dastak.Body"
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="11sp" />
+                android:layout_height="wrap_content" />
         </LinearLayout>
 
         <ImageButton
@@ -73,12 +70,11 @@
 
     <TextView
         android:id="@+id/tv_body"
-        style="@style/Text.Dastak"
+        style="@style/Text.Dastak.BodyText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:lineSpacingMultiplier="1.25"
-        android:textSize="14sp" />
+        android:lineSpacingMultiplier="1.25" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -107,12 +103,11 @@
 
             <TextView
                 android:id="@+id/tv_upvotes"
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
-                android:fontFamily="@font/poppins_semibold"
-                android:textColor="@color/dastak_green"
-                android:textSize="12sp" />
+                android:textColor="@color/dastak_green" />
         </LinearLayout>
 
         <View
@@ -137,13 +132,12 @@
                 android:src="@drawable/cm_ic_check_circle" />
 
             <TextView
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="5dp"
-                android:fontFamily="@font/poppins_semibold"
                 android:text="Accepted"
-                android:textColor="@color/dastak_green"
-                android:textSize="12sp" />
+                android:textColor="@color/dastak_green" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
@@ -154,7 +148,6 @@
             android:minHeight="36dp"
             android:paddingHorizontal="14dp"
             android:text="Accept answer"
-            android:textSize="12sp"
             android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

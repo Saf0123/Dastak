@@ -108,7 +108,7 @@ public class ProfileActivity extends AppCompatActivity {
         chip.setText(text);
         chip.setClickable(false);
         chip.setCheckable(false);
-        chip.setTextSize(11);
+        chip.setTextAppearance(R.style.Text_Dastak_Caption);
         chip.setChipBackgroundColorResource(R.color.dastak_tint);
         chip.setTextColor(getColor(R.color.dastak_green));
         chip.setChipStrokeWidth(0f);

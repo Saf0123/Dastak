@@ -14,12 +14,11 @@
         android:padding="20dp">
 
         <TextView
+            style="@style/Text.Dastak.ScreenTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Groups"
-            android:textColor="@color/dastak_text"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+            android:textColor="@color/dastak_text" />
 
         <!-- Find students shortcut -->
         <LinearLayout
@@ -57,19 +56,18 @@
                 android:orientation="vertical">
 
                 <TextView
+                    style="@style/Text.Dastak.CardTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Find students"
-                    android:textColor="@color/dastak_text"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:textColor="@color/dastak_text" />
 
                 <TextView
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="By hometown, city or interest"
-                    android:textColor="@color/cm_text_muted"
-                    android:textSize="12sp" />
+                    android:textColor="@color/cm_text_muted" />
             </LinearLayout>
 
             <ImageView
@@ -147,14 +145,13 @@
         </HorizontalScrollView>
 
         <TextView
+            style="@style/Text.Dastak.SectionHeading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="8dp"
             android:text="My groups"
-            android:textColor="@color/dastak_text"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textColor="@color/dastak_text" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/my_groups_list"
@@ -166,22 +163,21 @@
 
         <TextView
             android:id="@+id/tv_my_empty"
+            style="@style/Text.Dastak.BodyText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="You have not joined any groups yet. Pick one below."
             android:textColor="@color/cm_text_muted"
-            android:textSize="13sp"
             android:visibility="gone" />
 
         <TextView
+            style="@style/Text.Dastak.SectionHeading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="8dp"
             android:text="Discover"
-            android:textColor="@color/dastak_text"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textColor="@color/dastak_text" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/discover_list"
@@ -193,11 +189,11 @@
 
         <TextView
             android:id="@+id/tv_discover_empty"
+            style="@style/Text.Dastak.BodyText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="No more groups to discover right now."
             android:textColor="@color/cm_text_muted"
-            android:textSize="13sp"
             android:visibility="gone" />
 
         <ProgressBar

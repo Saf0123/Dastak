@@ -64,9 +64,9 @@
                 android:hint="you@university.ac.uk"
                 android:inputType="textEmailAddress"
                 android:maxLines="1"
+                android:textAppearance="@style/Text.Dastak.Input"
                 android:textColor="@color/dastak_ink"
-                android:textColorHint="@color/dastak_hint"
-                android:textSize="14sp" />
+                android:textColorHint="@color/dastak_hint" />
         </com.google.android.material.textfield.TextInputLayout>
         <TextView
             style="@style/Text.Dastak.Label"
@@ -90,9 +90,9 @@
                 android:hint="Your password"
                 android:inputType="textPassword"
                 android:maxLines="1"
+                android:textAppearance="@style/Text.Dastak.Input"
                 android:textColor="@color/dastak_ink"
-                android:textColorHint="@color/dastak_hint"
-                android:textSize="14sp" />
+                android:textColorHint="@color/dastak_hint" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <TextView

@@ -24,13 +24,12 @@
             android:src="@drawable/ic_back" />
 
         <TextView
-            style="@style/Text.Dastak.Heading"
+            style="@style/Text.Dastak.SectionHeading"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Publish article"
-            android:textSize="17sp" />
+            android:text="Publish article" />
 
         <View
             android:layout_width="40dp"
@@ -69,7 +68,8 @@
                     android:layout_height="wrap_content"
                     android:hint="How to open a student bank account"
                     android:inputType="textCapSentences"
-                    android:singleLine="true" />
+                    android:singleLine="true"
+                    android:textAppearance="@style/Text.Dastak.Input" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
@@ -92,8 +92,8 @@
                     android:layout_height="52dp"
                     android:inputType="none"
                     android:paddingHorizontal="14dp"
-                    android:textColor="@color/dastak_ink"
-                    android:textSize="14sp" />
+                    android:textAppearance="@style/Text.Dastak.Input"
+                    android:textColor="@color/dastak_ink" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
@@ -116,8 +116,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:inputType="none"
-                    android:textColor="@color/dastak_ink"
-                    android:textSize="14sp" />
+                    android:textAppearance="@style/Text.Dastak.Input"
+                    android:textColor="@color/dastak_ink" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
@@ -140,7 +140,8 @@
                     android:layout_height="160dp"
                     android:gravity="top|start"
                     android:hint="Write practical steps and official links..."
-                    android:inputType="textCapSentences|textMultiLine" />
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:textAppearance="@style/Text.Dastak.Input" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <LinearLayout
@@ -158,11 +159,10 @@
 
                 <TextView
                     android:id="@+id/reviewDateHint"
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:textSize="13sp" />
+                    android:layout_marginStart="8dp" />
             </LinearLayout>
 
             <ProgressBar

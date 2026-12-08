@@ -78,35 +78,32 @@
 
                 <TextView
                     android:id="@+id/tv_category"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_pill_tint"
-                    android:fontFamily="@font/poppins_medium"
                     android:paddingHorizontal="12dp"
                     android:paddingVertical="4dp"
-                    android:textColor="@color/dastak_green"
-                    android:textSize="12sp" />
+                    android:textColor="@color/dastak_green" />
 
                 <TextView
                     android:id="@+id/tv_country"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_pill_amber"
-                    android:fontFamily="@font/poppins_medium"
                     android:paddingHorizontal="12dp"
                     android:paddingVertical="4dp"
-                    android:textColor="@color/dastak_ink"
-                    android:textSize="12sp" />
+                    android:textColor="@color/dastak_ink" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tv_title"
-                style="@style/Text.Dastak.Title"
+                style="@style/Text.Dastak.ScreenTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:textSize="22sp" />
+                android:layout_marginTop="14dp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -123,35 +120,32 @@
 
                 <TextView
                     android:id="@+id/tv_reviewed"
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:textSize="13sp" />
+                    android:layout_marginStart="6dp" />
 
                 <TextView
                     android:id="@+id/tv_outdated"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:background="@drawable/qa_bg_pill_amber_outline"
-                    android:fontFamily="@font/poppins_medium"
                     android:paddingHorizontal="10dp"
                     android:paddingVertical="2dp"
                     android:text="May be outdated"
                     android:textColor="@color/dastak_ink"
-                    android:textSize="11sp"
                     android:visibility="gone" />
             </LinearLayout>
 
             <TextView
                 android:id="@+id/tv_body"
-                style="@style/Text.Dastak"
+                style="@style/Text.Dastak.BodyText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:lineSpacingMultiplier="1.3"
-                android:textSize="14sp" />
+                android:lineSpacingMultiplier="1.3" />
 
             <TextView
                 android:id="@+id/tv_steps_heading"
@@ -170,13 +164,12 @@
                 android:orientation="vertical" />
 
             <TextView
-                style="@style/Text.Dastak.Body"
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
                 android:gravity="center"
-                android:text="General information only, not financial or legal advice."
-                android:textSize="12sp" />
+                android:text="General information only, not financial or legal advice." />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

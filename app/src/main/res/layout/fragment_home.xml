@@ -39,22 +39,21 @@
 
             <TextView
                 android:id="@+id/avatarButton"
+                style="@style/Text.Dastak.BodyText"
                 android:layout_width="44dp"
                 android:layout_height="44dp"
                 android:background="@drawable/bg_avatar_ring"
                 android:clickable="true"
                 android:contentDescription="My profile"
                 android:focusable="true"
-                android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
                 android:text="?"
-                android:textColor="@color/dastak_green"
-                android:textSize="14sp" />
+                android:textColor="@color/dastak_green" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/greeting"
-            style="@style/Text.Dastak.Title"
+            style="@style/Text.Dastak.ScreenTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -62,11 +61,11 @@
 
         <TextView
             android:id="@+id/statusText"
-            style="@style/Text.Dastak.Body"
+            style="@style/Text.Dastak.BodyText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:textSize="13sp" />
+            android:textColor="@color/dastak_muted" />
 
         <LinearLayout
             android:id="@+id/verifiedPill"
@@ -87,13 +86,12 @@
                 android:src="@drawable/cm_ic_verified" />
 
             <TextView
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
-                android:fontFamily="@font/poppins_medium"
                 android:text="Verified student"
-                android:textColor="@color/dastak_ink"
-                android:textSize="12sp" />
+                android:textColor="@color/dastak_ink" />
         </LinearLayout>
 
         <LinearLayout
@@ -108,19 +106,19 @@
 
             <TextView
                 android:id="@+id/verifyTitle"
-                style="@style/Text.Dastak.Heading"
+                style="@style/Text.Dastak.CardTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Verify your account" />
 
             <TextView
                 android:id="@+id/verifyBody"
-                style="@style/Text.Dastak.Body"
+                style="@style/Text.Dastak.BodyText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="Only verified students can chat, search and post questions."
-                android:textSize="13sp" />
+                android:textColor="@color/dastak_muted" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/verifyButton"
@@ -166,13 +164,13 @@
                 </FrameLayout>
 
                 <TextView
-                    style="@style/Text.Dastak.Label"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:gravity="center"
                     android:text="Find students"
-                    android:textSize="12sp" />
+                    android:textColor="@color/dastak_ink" />
             </LinearLayout>
 
             <LinearLayout
@@ -204,13 +202,13 @@
                 </FrameLayout>
 
                 <TextView
-                    style="@style/Text.Dastak.Label"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:gravity="center"
                     android:text="Ask a question"
-                    android:textSize="12sp" />
+                    android:textColor="@color/dastak_ink" />
             </LinearLayout>
 
             <LinearLayout
@@ -242,13 +240,13 @@
                 </FrameLayout>
 
                 <TextView
-                    style="@style/Text.Dastak.Label"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:gravity="center"
                     android:text="Resources"
-                    android:textSize="12sp" />
+                    android:textColor="@color/dastak_ink" />
             </LinearLayout>
         </LinearLayout>
 
@@ -303,23 +301,21 @@
 
                 <TextView
                     android:id="@+id/groupTitle1"
+                    style="@style/Text.Dastak.CardTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:ellipsize="end"
-                    android:fontFamily="@font/poppins_semibold"
                     android:maxLines="1"
-                    android:textColor="@color/white"
-                    android:textSize="15sp" />
+                    android:textColor="@color/white" />
 
                 <TextView
                     android:id="@+id/groupMeta1"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:fontFamily="@font/poppins"
-                    android:textColor="@color/dastak_tint"
-                    android:textSize="12sp" />
+                    android:textColor="@color/dastak_tint" />
             </LinearLayout>
 
             <LinearLayout
@@ -343,32 +339,30 @@
 
                 <TextView
                     android:id="@+id/groupTitle2"
-                    style="@style/Text.Dastak.Heading"
+                    style="@style/Text.Dastak.CardTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:ellipsize="end"
-                    android:maxLines="1"
-                    android:textSize="15sp" />
+                    android:maxLines="1" />
 
                 <TextView
                     android:id="@+id/groupMeta2"
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textSize="12sp" />
+                    android:layout_marginTop="2dp" />
             </LinearLayout>
         </LinearLayout>
 
         <TextView
             android:id="@+id/tvNoGroups"
-            style="@style/Text.Dastak.Body"
+            style="@style/Text.Dastak.BodyText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="Join city and university groups from the Groups tab."
-            android:textSize="13sp"
+            android:textColor="@color/dastak_muted"
             android:visibility="gone" />
 
         <LinearLayout
@@ -404,12 +398,12 @@
 
         <TextView
             android:id="@+id/tvNoQuestions"
-            style="@style/Text.Dastak.Body"
+            style="@style/Text.Dastak.BodyText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="No questions yet."
-            android:textSize="13sp"
+            android:textColor="@color/dastak_muted"
             android:visibility="gone" />
 
         <androidx.recyclerview.widget.RecyclerView

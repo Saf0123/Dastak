@@ -19,20 +19,19 @@
 
         <TextView
             android:id="@+id/tv_title"
-            style="@style/Text.Dastak.Heading"
+            style="@style/Text.Dastak.CardTitle"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textSize="15sp" />
+            android:layout_height="wrap_content" />
 
         <TextView
             android:id="@+id/tv_summary"
-            style="@style/Text.Dastak.Body"
+            style="@style/Text.Dastak.BodyText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:ellipsize="end"
             android:maxLines="2"
-            android:textSize="13sp" />
+            android:textColor="@color/dastak_muted" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -43,23 +42,21 @@
 
             <TextView
                 android:id="@+id/tv_reviewed"
-                style="@style/Text.Dastak.Body"
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textSize="12sp" />
+                android:layout_height="wrap_content" />
 
             <TextView
                 android:id="@+id/tv_outdated"
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:background="@drawable/qa_bg_pill_amber_outline"
-                android:fontFamily="@font/poppins_medium"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="2dp"
                 android:text="May be outdated"
                 android:textColor="@color/dastak_ink"
-                android:textSize="11sp"
                 android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>

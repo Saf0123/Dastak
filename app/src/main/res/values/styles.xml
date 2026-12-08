@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared Poppins typography hierarchy -->
+    <style name="Text.Dastak.ScreenTitle" parent="Text.Dastak">
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textColor">@color/dastak_ink</item>
+    </style>
+
+    <style name="Text.Dastak.SectionHeading" parent="Text.Dastak">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textColor">@color/dastak_ink</item>
+    </style>
+
+    <style name="Text.Dastak.CardTitle" parent="Text.Dastak">
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textColor">@color/dastak_ink</item>
+    </style>
+
+    <style name="Text.Dastak.BodyText" parent="Text.Dastak">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/poppins_regular</item>
+        <item name="android:textColor">@color/dastak_ink</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+    </style>
+
+    <style name="Text.Dastak.Caption" parent="Text.Dastak">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/poppins_regular</item>
+        <item name="android:textColor">@color/dastak_muted</item>
+    </style>
+
+    <style name="Text.Dastak.ButtonText" parent="Text.Dastak">
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+    </style>
+
+    <style name="Text.Dastak.Input" parent="Text.Dastak">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/poppins_regular</item>
+        <item name="android:textColor">@color/dastak_ink</item>
+        <item name="android:textColorHint">@color/dastak_muted</item>
+    </style>
+</resources>

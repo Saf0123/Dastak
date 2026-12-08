@@ -33,19 +33,17 @@
 
         <TextView
             android:id="@+id/tv_title"
-            style="@style/Text.Dastak.Heading"
+            style="@style/Text.Dastak.CardTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:textSize="15sp" />
+            android:layout_marginTop="12dp" />
 
         <TextView
             android:id="@+id/tv_count"
-            style="@style/Text.Dastak.Body"
+            style="@style/Text.Dastak.Caption"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:textSize="12sp" />
+            android:layout_marginTop="2dp" />
     </LinearLayout>
 
     <ImageView

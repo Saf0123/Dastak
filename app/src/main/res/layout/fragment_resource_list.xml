@@ -18,18 +18,18 @@
 
     <TextView
         android:id="@+id/tv_category_title"
-        style="@style/Text.Dastak.Title"
+        style="@style/Text.Dastak.ScreenTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp" />
 
     <TextView
         android:id="@+id/tv_subtitle"
-        style="@style/Text.Dastak.Body"
+        style="@style/Text.Dastak.BodyText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
-        android:textSize="13sp" />
+        android:textColor="@color/dastak_muted" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -48,19 +48,16 @@
 
         <EditText
             android:id="@+id/et_search"
+            style="@style/Text.Dastak.Input"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_marginStart="10dp"
             android:layout_weight="1"
             android:background="@android:color/transparent"
-            android:fontFamily="@font/poppins"
             android:hint="Search guides"
             android:imeOptions="actionSearch"
             android:inputType="text"
-            android:singleLine="true"
-            android:textColor="@color/dastak_ink"
-            android:textColorHint="@color/dastak_muted"
-            android:textSize="14sp" />
+            android:singleLine="true" />
     </LinearLayout>
 
     <ProgressBar

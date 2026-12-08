@@ -18,53 +18,48 @@
 
         <TextView
             android:id="@+id/targetTypePill"
-            style="@style/Text.Dastak.Label"
+            style="@style/Text.Dastak.Caption"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_pill_tint"
             android:paddingHorizontal="10dp"
             android:paddingVertical="3dp"
-            android:textColor="@color/dastak_green"
-            android:textSize="11sp" />
+            android:textColor="@color/dastak_green" />
 
         <TextView
             android:id="@+id/reasonText"
-            style="@style/Text.Dastak.Heading"
+            style="@style/Text.Dastak.CardTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:ellipsize="end"
-            android:maxLines="1"
-            android:textSize="14sp" />
+            android:maxLines="1" />
 
         <TextView
             android:id="@+id/statusPill"
-            style="@style/Text.Dastak.Label"
+            style="@style/Text.Dastak.Caption"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_pill_amber"
             android:paddingHorizontal="10dp"
             android:paddingVertical="3dp"
-            android:textSize="11sp" />
+            android:textColor="@color/dastak_ink" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/previewText"
-        style="@style/Text.Dastak.Body"
+        style="@style/Text.Dastak.BodyText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:ellipsize="end"
-        android:maxLines="2"
-        android:textColor="@color/dastak_ink"
-        android:textSize="13sp" />
+        android:maxLines="2" />
 
     <TextView
         android:id="@+id/timeText"
-        style="@style/Text.Dastak.Body"
+        style="@style/Text.Dastak.Caption"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:textSize="12sp" />
+        android:layout_marginTop="4dp" />
 </LinearLayout>

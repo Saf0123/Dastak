@@ -47,12 +47,11 @@
 
             <TextView
                 android:id="@+id/nameText"
+                style="@style/Text.Dastak.ScreenTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:fontFamily="@font/poppins_semibold"
-                android:textColor="@color/white"
-                android:textSize="20sp" />
+                android:textColor="@color/white" />
 
             <LinearLayout
                 android:id="@+id/badge"
@@ -129,18 +128,16 @@
                     android:orientation="vertical">
 
                     <TextView
-                        style="@style/Text.Dastak.Body"
+                        style="@style/Text.Dastak.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="University"
-                        android:textSize="11sp" />
+                        android:text="University" />
 
                     <TextView
                         android:id="@+id/universityText"
-                        style="@style/Text.Dastak.Label"
+                        style="@style/Text.Dastak.BodyText"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textSize="13sp" />
+                        android:layout_height="wrap_content" />
                 </LinearLayout>
             </LinearLayout>
             <View
@@ -177,18 +174,16 @@
                     android:orientation="vertical">
 
                     <TextView
-                        style="@style/Text.Dastak.Body"
+                        style="@style/Text.Dastak.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Degree"
-                        android:textSize="11sp" />
+                        android:text="Degree" />
 
                     <TextView
                         android:id="@+id/degreeText"
-                        style="@style/Text.Dastak.Label"
+                        style="@style/Text.Dastak.BodyText"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textSize="13sp" />
+                        android:layout_height="wrap_content" />
                 </LinearLayout>
             </LinearLayout>
             <View
@@ -225,18 +220,16 @@
                     android:orientation="vertical">
 
                     <TextView
-                        style="@style/Text.Dastak.Body"
+                        style="@style/Text.Dastak.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Lives in"
-                        android:textSize="11sp" />
+                        android:text="Lives in" />
 
                     <TextView
                         android:id="@+id/cityText"
-                        style="@style/Text.Dastak.Label"
+                        style="@style/Text.Dastak.BodyText"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textSize="13sp" />
+                        android:layout_height="wrap_content" />
                 </LinearLayout>
             </LinearLayout>
             <View
@@ -273,18 +266,16 @@
                     android:orientation="vertical">
 
                     <TextView
-                        style="@style/Text.Dastak.Body"
+                        style="@style/Text.Dastak.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Hometown"
-                        android:textSize="11sp" />
+                        android:text="Hometown" />
 
                     <TextView
                         android:id="@+id/hometownText"
-                        style="@style/Text.Dastak.Label"
+                        style="@style/Text.Dastak.BodyText"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textSize="13sp" />
+                        android:layout_height="wrap_content" />
                 </LinearLayout>
             </LinearLayout>
             <View
@@ -299,11 +290,10 @@
                     android:padding="14dp">
 
                     <TextView
-                        style="@style/Text.Dastak.Body"
+                        style="@style/Text.Dastak.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Interests"
-                        android:textSize="11sp" />
+                        android:text="Interests" />
 
                     <com.google.android.material.chip.ChipGroup
                         android:id="@+id/interestsGroup"
@@ -350,12 +340,11 @@
 
             <TextView
                 android:id="@+id/privacyNote"
-                style="@style/Text.Dastak.Body"
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="E-mail and ID documents are never shown to other students."
-                android:textSize="11sp"
                 android:visibility="gone" />
 
             <ProgressBar

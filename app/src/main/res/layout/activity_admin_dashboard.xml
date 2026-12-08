@@ -13,7 +13,7 @@
         android:padding="20dp">
 
         <TextView
-            style="@style/Text.Dastak.Label"
+            style="@style/Text.Dastak.Caption"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_pill_tint"
@@ -24,18 +24,19 @@
 
         <TextView
             android:id="@+id/adminGreeting"
-            style="@style/Text.Dastak.Title"
+            style="@style/Text.Dastak.ScreenTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:text="Admin Dashboard" />
 
         <TextView
-            style="@style/Text.Dastak.Body"
+            style="@style/Text.Dastak.BodyText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Review student verifications, moderate reports, and publish community content." />
+            android:text="Review student verifications, moderate reports, and publish community content."
+            android:textColor="@color/dastak_muted" />
 
         <ProgressBar
             android:id="@+id/progress"
@@ -58,7 +59,7 @@
 
             <TextView
                 android:id="@+id/errorText"
-                style="@style/Text.Dastak.Body"
+                style="@style/Text.Dastak.BodyText"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -101,11 +102,12 @@
                     android:textSize="28sp" />
 
                 <TextView
-                    style="@style/Text.Dastak.Label"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Pending verifications" />
+                    android:text="Pending verifications"
+                    android:textColor="@color/dastak_ink" />
             </LinearLayout>
 
             <LinearLayout
@@ -131,16 +133,17 @@
                     android:textSize="28sp" />
 
                 <TextView
-                    style="@style/Text.Dastak.Label"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Open reports" />
+                    android:text="Open reports"
+                    android:textColor="@color/dastak_ink" />
             </LinearLayout>
         </LinearLayout>
 
         <TextView
-            style="@style/Text.Dastak.Heading"
+            style="@style/Text.Dastak.SectionHeading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"

@@ -22,13 +22,12 @@
             app:tint="@color/dastak_text" />
 
         <TextView
+            style="@style/Text.Dastak.SectionHeading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:text="Find students"
-            android:textColor="@color/dastak_text"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:textColor="@color/dastak_text" />
     </FrameLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -44,11 +43,11 @@
             android:padding="20dp">
 
             <TextView
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Hometown"
-                android:textColor="@color/dastak_text"
-                android:textSize="13sp" />
+                android:textColor="@color/dastak_text" />
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -71,16 +70,17 @@
                     android:hint="e.g. Lahore"
                     android:imeOptions="actionNext"
                     android:inputType="textCapWords"
-                    android:singleLine="true" />
+                    android:singleLine="true"
+                    android:textAppearance="@style/Text.Dastak.Input" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:text="City"
-                android:textColor="@color/dastak_text"
-                android:textSize="13sp" />
+                android:textColor="@color/dastak_text" />
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -103,16 +103,17 @@
                     android:hint="e.g. Manchester"
                     android:imeOptions="actionDone"
                     android:inputType="textCapWords"
-                    android:singleLine="true" />
+                    android:singleLine="true"
+                    android:textAppearance="@style/Text.Dastak.Input" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:text="Interest"
-                android:textColor="@color/dastak_text"
-                android:textSize="13sp" />
+                android:textColor="@color/dastak_text" />
 
             <com.google.android.material.textfield.TextInputLayout
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
@@ -133,7 +134,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Any interest"
-                    android:inputType="none" />
+                    android:inputType="none"
+                    android:textAppearance="@style/Text.Dastak.Input" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.button.MaterialButton
@@ -143,8 +145,7 @@
                 android:layout_marginTop="20dp"
                 android:text="Search"
                 android:textAllCaps="false"
-        android:textStyle="bold"
-                android:textSize="15sp"
+                android:textAppearance="@style/Text.Dastak.ButtonText"
                 app:backgroundTint="@color/dastak_green"
                 app:cornerRadius="12dp"
                 app:icon="@drawable/cm_ic_search"
@@ -152,13 +153,12 @@
 
             <TextView
                 android:id="@+id/tv_count"
+                style="@style/Text.Dastak.SectionHeading"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:layout_marginBottom="8dp"
                 android:textColor="@color/dastak_text"
-                android:textSize="16sp"
-                android:textStyle="bold"
                 android:visibility="gone" />
 
             <androidx.recyclerview.widget.RecyclerView

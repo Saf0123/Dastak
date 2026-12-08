@@ -27,7 +27,7 @@
                 app:tint="@color/dastak_ink" />
 
             <TextView
-                style="@style/Text.Dastak.Heading"
+                style="@style/Text.Dastak.SectionHeading"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
@@ -63,13 +63,12 @@
                     app:tint="@color/dastak_amber_dark" />
             </FrameLayout>
             <TextView
-                style="@style/Text.Dastak.Title"
+                style="@style/Text.Dastak.ScreenTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:gravity="center"
-                android:text="Under review"
-                android:textSize="24sp" />
+                android:text="Under review" />
             <TextView
                 style="@style/Text.Dastak.Body"
                 android:layout_width="match_parent"
@@ -78,8 +77,7 @@
                 android:gravity="center"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
-                android:text="An admin is reviewing your student ID. Your status will update here once they've decided."
-                android:textSize="13sp" />
+                android:text="An admin is reviewing your student ID. Your status will update here once they've decided." />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -135,8 +133,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="start"
-                        android:text="Submitted"
-                        android:textSize="12sp" />
+                        android:text="Submitted" />
                     <TextView
                         android:id="@+id/label2"
                         style="@style/Text.Dastak.Label"
@@ -144,8 +141,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:text="Under review"
-                        android:textSize="12sp" />
+                        android:text="Under review" />
                     <TextView
                         android:id="@+id/label3"
                         style="@style/Text.Dastak.Label"
@@ -153,8 +149,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="end"
-                        android:text="Decision"
-                        android:textSize="12sp" />
+                        android:text="Decision" />
                 </LinearLayout>
             </LinearLayout>
             <LinearLayout
@@ -179,7 +174,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:layout_weight="1"
-                    android:fontFamily="@font/poppins"
                     android:text="While you wait, you can read resource guides. Chat, search and questions unlock once you are verified." />
             </LinearLayout>
 
@@ -219,13 +213,12 @@
                 </FrameLayout>
             </FrameLayout>
             <TextView
-                style="@style/Text.Dastak.Title"
+                style="@style/Text.Dastak.ScreenTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:gravity="center"
-                android:text="You're verified"
-                android:textSize="24sp" />
+                android:text="You're verified" />
             <TextView
                 style="@style/Text.Dastak.Body"
                 android:layout_width="match_parent"
@@ -234,8 +227,7 @@
                 android:gravity="center"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
-                android:text="You now have full access to Dastak."
-                android:textSize="13sp" />
+                android:text="You now have full access to Dastak." />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -269,12 +261,11 @@
             </FrameLayout>
 
                     <TextView
-                        style="@style/Text.Dastak.Label"
+                        style="@style/Text.Dastak.BodyText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Join city and university groups"
-                        android:textSize="13sp" />
+                        android:text="Join city and university groups" />
                 </LinearLayout>
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -298,12 +289,11 @@
             </FrameLayout>
 
                     <TextView
-                        style="@style/Text.Dastak.Label"
+                        style="@style/Text.Dastak.BodyText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Chat with other students"
-                        android:textSize="13sp" />
+                        android:text="Chat with other students" />
                 </LinearLayout>
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -327,12 +317,11 @@
             </FrameLayout>
 
                     <TextView
-                        style="@style/Text.Dastak.Label"
+                        style="@style/Text.Dastak.BodyText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Ask and answer questions"
-                        android:textSize="13sp" />
+                        android:text="Ask and answer questions" />
                 </LinearLayout>
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -356,12 +345,11 @@
             </FrameLayout>
 
                     <TextView
-                        style="@style/Text.Dastak.Label"
+                        style="@style/Text.Dastak.BodyText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Search for students"
-                        android:textSize="13sp" />
+                        android:text="Search for students" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -423,13 +411,12 @@
                     app:tint="@color/dastak_error" />
             </FrameLayout>
             <TextView
-                style="@style/Text.Dastak.Title"
+                style="@style/Text.Dastak.ScreenTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:gravity="center"
-                android:text="Verification rejected"
-                android:textSize="24sp" />
+                android:text="Verification rejected" />
             <TextView
                 style="@style/Text.Dastak.Body"
                 android:layout_width="match_parent"
@@ -438,8 +425,7 @@
                 android:gravity="center"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
-                android:text="An admin could not verify your student ID."
-                android:textSize="13sp" />
+                android:text="An admin could not verify your student ID." />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -458,12 +444,10 @@
 
                 <TextView
                     android:id="@+id/rejectionReasonText"
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.BodyText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:textColor="@color/dastak_ink"
-                    android:textSize="13sp" />
+                    android:layout_marginTop="6dp" />
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
@@ -482,8 +466,7 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="12dp"
                 android:padding="8dp"
-                android:text="Choose another method"
-                android:textSize="14sp" />
+                android:text="Choose another method" />
         </LinearLayout>
 
     </LinearLayout>

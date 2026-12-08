@@ -12,7 +12,7 @@
 
     <TextView
         android:id="@+id/tv_title"
-        style="@style/Text.Dastak.Heading"
+        style="@style/Text.Dastak.CardTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:maxLines="2"
@@ -27,23 +27,21 @@
 
         <TextView
             android:id="@+id/tv_topic"
+            style="@style/Text.Dastak.Caption"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_pill_tint"
-            android:fontFamily="@font/poppins_medium"
             android:paddingHorizontal="10dp"
             android:paddingVertical="3dp"
-            android:textColor="@color/dastak_green"
-            android:textSize="11sp" />
+            android:textColor="@color/dastak_green" />
 
         <TextView
             android:id="@+id/tv_answers"
-            style="@style/Text.Dastak.Body"
+            style="@style/Text.Dastak.Caption"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
-            android:layout_weight="1"
-            android:textSize="12sp" />
+            android:layout_weight="1" />
 
         <LinearLayout
             android:id="@+id/resolved_badge"
@@ -54,12 +52,11 @@
             android:visibility="gone">
 
             <TextView
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_medium"
                 android:text="Resolved"
-                android:textColor="@color/dastak_green"
-                android:textSize="12sp" />
+                android:textColor="@color/dastak_green" />
 
             <ImageView
                 android:layout_width="16dp"
@@ -72,9 +69,8 @@
 
     <TextView
         android:id="@+id/tv_meta"
-        style="@style/Text.Dastak.Body"
+        style="@style/Text.Dastak.Caption"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textSize="12sp" />
+        android:layout_marginTop="8dp" />
 </LinearLayout>

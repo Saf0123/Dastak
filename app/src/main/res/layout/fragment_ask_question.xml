@@ -23,13 +23,12 @@
             android:src="@drawable/ic_back" />
 
         <TextView
-            style="@style/Text.Dastak.Heading"
+            style="@style/Text.Dastak.SectionHeading"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Ask a question"
-            android:textSize="17sp" />
+            android:text="Ask a question" />
 
         <View
             android:layout_width="40dp"
@@ -57,18 +56,16 @@
 
             <EditText
                 android:id="@+id/et_title"
+                style="@style/Text.Dastak.Input"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/qa_bg_input"
-                android:fontFamily="@font/poppins"
                 android:hint="e.g. How do I open a bank account?"
                 android:inputType="textCapSentences"
                 android:paddingHorizontal="14dp"
                 android:singleLine="true"
-                android:textColor="@color/dastak_ink"
-                android:textColorHint="@color/dastak_hint"
-                android:textSize="14sp" />
+                android:textColorHint="@color/dastak_hint" />
 
             <TextView
                 style="@style/Text.Dastak.Label"
@@ -79,18 +76,16 @@
 
             <EditText
                 android:id="@+id/et_details"
+                style="@style/Text.Dastak.Input"
                 android:layout_width="match_parent"
                 android:layout_height="130dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/qa_bg_input"
-                android:fontFamily="@font/poppins"
                 android:gravity="top|start"
                 android:hint="Add details so others can help you."
                 android:inputType="textCapSentences|textMultiLine"
                 android:padding="14dp"
-                android:textColor="@color/dastak_ink"
-                android:textColorHint="@color/dastak_hint"
-                android:textSize="14sp" />
+                android:textColorHint="@color/dastak_hint" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -106,11 +101,10 @@
                     android:text="Topics" />
 
                 <TextView
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Choose up to 3"
-                    android:textSize="12sp" />
+                    android:text="Choose up to 3" />
             </LinearLayout>
 
             <com.google.android.material.chip.ChipGroup
@@ -144,13 +138,12 @@
 
                 <TextView
                     android:id="@+id/tv_country"
-                    style="@style/Text.Dastak"
+                    style="@style/Text.Dastak.BodyText"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="10dp"
                     android:layout_weight="1"
-                    android:textColor="@color/dastak_muted"
-                    android:textSize="14sp" />
+                    android:textColor="@color/dastak_muted" />
 
                 <ImageView
                     android:layout_width="18dp"
@@ -190,13 +183,12 @@
                     android:src="@drawable/ic_info" />
 
                 <TextView
-                    style="@style/Text.Dastak.Body"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    android:text="Be respectful. Never share passwords or personal documents."
-                    android:textSize="12sp" />
+                    android:text="Be respectful. Never share passwords or personal documents." />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

@@ -72,7 +72,7 @@ public class EditProfileActivity extends AppCompatActivity {
         for (final String interest : interests) {
             Chip chip = new Chip(this);
             chip.setText(interest);
-            chip.setTextSize(12);
+            chip.setTextAppearance(R.style.Text_Dastak_Caption);
             chip.setCloseIconVisible(true);
             chip.setCheckable(false);
             chip.setChipBackgroundColorResource(R.color.dastak_tint);
@@ -88,7 +88,7 @@ public class EditProfileActivity extends AppCompatActivity {
         if (interests.size() < MAX_INTERESTS) {
             Chip add = new Chip(this);
             add.setText("Add");
-            add.setTextSize(12);
+            add.setTextAppearance(R.style.Text_Dastak_Caption);
             add.setChipIconResource(R.drawable.ic_add);
             add.setChipIconTintResource(R.color.dastak_green);
             add.setChipBackgroundColorResource(R.color.white);

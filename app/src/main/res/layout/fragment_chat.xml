@@ -41,12 +41,11 @@
 
             <TextView
                 android:id="@+id/tv_chat_initials"
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
-                android:textColor="@color/dastak_green"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:textColor="@color/dastak_green" />
         </FrameLayout>
 
         <LinearLayout
@@ -58,18 +57,17 @@
 
             <TextView
                 android:id="@+id/tv_chat_title"
+                style="@style/Text.Dastak.SectionHeading"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/dastak_text"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textColor="@color/dastak_text" />
 
             <TextView
                 android:id="@+id/tv_chat_subtitle"
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/cm_text_muted"
-                android:textSize="12sp" />
+                android:textColor="@color/cm_text_muted" />
         </LinearLayout>
     </LinearLayout>
 
@@ -89,13 +87,13 @@
 
     <TextView
         android:id="@+id/tv_empty"
+        style="@style/Text.Dastak.BodyText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
         android:padding="16dp"
         android:text="No messages yet. Say salaam!"
         android:textColor="@color/cm_text_muted"
-        android:textSize="13sp"
         android:visibility="gone" />
 
     <View
@@ -113,6 +111,7 @@
 
         <EditText
             android:id="@+id/et_message"
+            style="@style/Text.Dastak.Input"
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_weight="1"
@@ -125,8 +124,7 @@
             android:paddingStart="18dp"
             android:paddingEnd="18dp"
             android:textColor="@color/dastak_text"
-            android:textColorHint="@color/cm_text_muted"
-            android:textSize="15sp" />
+            android:textColorHint="@color/cm_text_muted" />
 
         <ImageButton
             android:id="@+id/btn_send"

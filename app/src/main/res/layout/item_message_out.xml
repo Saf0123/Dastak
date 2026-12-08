@@ -10,6 +10,7 @@
 
     <TextView
         android:id="@+id/tv_date"
+        style="@style/Text.Dastak.Caption"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
@@ -21,7 +22,6 @@
         android:paddingEnd="12dp"
         android:paddingBottom="4dp"
         android:textColor="@color/cm_text_muted"
-        android:textSize="12sp"
         android:visibility="gone" />
 
     <FrameLayout
@@ -41,20 +41,20 @@
 
             <TextView
                 android:id="@+id/tv_text"
+                style="@style/Text.Dastak.BodyText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:maxWidth="260dp"
-                android:textColor="@android:color/white"
-                android:textSize="14sp" />
+                android:textColor="@android:color/white" />
 
             <TextView
                 android:id="@+id/tv_time"
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
                 android:layout_marginTop="2dp"
-                android:textColor="#CCFFFFFF"
-                android:textSize="11sp" />
+                android:textColor="#CCFFFFFF" />
         </LinearLayout>
     </FrameLayout>
 </LinearLayout>

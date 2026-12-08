@@ -48,19 +48,18 @@
                     android:layout_width="84dp"
                     android:layout_height="84dp"
                     android:background="@drawable/cm_bg_avatar_profile"
+                    android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
                     android:textColor="@color/dastak_green"
-                    android:textSize="28sp"
-                    android:textStyle="bold" />
+                    android:textSize="28sp" />
 
                 <TextView
                     android:id="@+id/tv_name"
+                    style="@style/Text.Dastak.ScreenTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:textColor="@android:color/white"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    android:textColor="@android:color/white" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -82,13 +81,12 @@
                         app:tint="@color/dastak_text" />
 
                     <TextView
+                        style="@style/Text.Dastak.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:text="Verified student"
-                        android:textColor="@color/dastak_text"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/dastak_text" />
                 </LinearLayout>
             </LinearLayout>
         </FrameLayout>
@@ -136,19 +134,18 @@
                     android:orientation="vertical">
 
                     <TextView
+                        style="@style/Text.Dastak.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="University"
-                        android:textColor="@color/cm_text_muted"
-                        android:textSize="11sp" />
+                        android:textColor="@color/cm_text_muted" />
 
                     <TextView
                         android:id="@+id/tv_university"
+                        style="@style/Text.Dastak.CardTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/dastak_text"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/dastak_text" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -189,19 +186,18 @@
                     android:orientation="vertical">
 
                     <TextView
+                        style="@style/Text.Dastak.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Degree"
-                        android:textColor="@color/cm_text_muted"
-                        android:textSize="11sp" />
+                        android:textColor="@color/cm_text_muted" />
 
                     <TextView
                         android:id="@+id/tv_degree"
+                        style="@style/Text.Dastak.CardTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/dastak_text"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/dastak_text" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -242,19 +238,18 @@
                     android:orientation="vertical">
 
                     <TextView
+                        style="@style/Text.Dastak.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Lives in"
-                        android:textColor="@color/cm_text_muted"
-                        android:textSize="11sp" />
+                        android:textColor="@color/cm_text_muted" />
 
                     <TextView
                         android:id="@+id/tv_lives_in"
+                        style="@style/Text.Dastak.CardTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/dastak_text"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/dastak_text" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -295,19 +290,18 @@
                     android:orientation="vertical">
 
                     <TextView
+                        style="@style/Text.Dastak.Caption"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Hometown"
-                        android:textColor="@color/cm_text_muted"
-                        android:textSize="11sp" />
+                        android:textColor="@color/cm_text_muted" />
 
                     <TextView
                         android:id="@+id/tv_hometown"
+                        style="@style/Text.Dastak.CardTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/dastak_text"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textColor="@color/dastak_text" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -317,13 +311,13 @@
                 android:background="@color/dastak_border" />
 
             <TextView
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="14dp"
                 android:layout_marginTop="10dp"
                 android:text="Interests"
-                android:textColor="@color/cm_text_muted"
-                android:textSize="11sp" />
+                android:textColor="@color/cm_text_muted" />
 
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chip_interests"
@@ -343,8 +337,7 @@
             android:layout_marginEnd="20dp"
             android:text="Message"
             android:textAllCaps="false"
-        android:textStyle="bold"
-            android:textSize="15sp"
+            android:textAppearance="@style/Text.Dastak.ButtonText"
             app:backgroundTint="@color/dastak_green"
             app:cornerRadius="12dp"
             app:icon="@drawable/cm_ic_message"
@@ -365,12 +358,12 @@
                 app:tint="@color/cm_text_muted" />
 
             <TextView
+                style="@style/Text.Dastak.Caption"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:text="E-mail and ID documents are never shown to other students."
-                android:textColor="@color/cm_text_muted"
-                android:textSize="11sp" />
+                android:textColor="@color/cm_text_muted" />
         </LinearLayout>
 
         <ProgressBar

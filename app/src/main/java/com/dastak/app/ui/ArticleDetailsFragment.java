@@ -12,7 +12,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
-import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
 
@@ -143,9 +142,8 @@ public class ArticleDetailsFragment extends Fragment {
         badge.setGravity(Gravity.CENTER);
         badge.setBackgroundResource(R.drawable.bg_circle_tint);
         badge.setText(String.valueOf(number));
+        badge.setTextAppearance(R.style.Text_Dastak_ButtonText);
         badge.setTextColor(ContextCompat.getColor(requireContext(), R.color.dastak_green));
-        badge.setTextSize(13f);
-        badge.setTypeface(ResourcesCompat.getFont(requireContext(), R.font.poppins_semibold));
 
         TextView label = new TextView(requireContext());
         LinearLayout.LayoutParams textLp = new LinearLayout.LayoutParams(
@@ -153,9 +151,8 @@ public class ArticleDetailsFragment extends Fragment {
         textLp.setMarginStart(UiUtils.dp(requireContext(), 12));
         label.setLayoutParams(textLp);
         label.setText(text);
+        label.setTextAppearance(R.style.Text_Dastak_BodyText);
         label.setTextColor(ContextCompat.getColor(requireContext(), R.color.dastak_ink));
-        label.setTextSize(14f);
-        label.setTypeface(ResourcesCompat.getFont(requireContext(), R.font.poppins));
 
         row.addView(badge);
         row.addView(label);
