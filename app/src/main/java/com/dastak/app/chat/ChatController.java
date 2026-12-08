@@ -275,7 +275,7 @@ public class ChatController {
         report.put("targetId", collection + "/" + id + "/messages/" + messageId);
         report.put("reporterId", uid);
         report.put("reason", reason);
-        report.put("status", "open");
+        report.put("status", "OPEN");
         report.put("createdAt", FieldValue.serverTimestamp());
         db.collection("reports").add(report)
                 .addOnSuccessListener(r -> cb.onSuccess(null))

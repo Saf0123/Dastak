@@ -1,5 +1,6 @@
 package com.dastak.app.util;
 
+import com.dastak.app.model.Student;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -38,10 +39,11 @@ public class CurrentUser {
         }
         FirebaseFirestore.getInstance().collection("users").document(uid).get()
                 .addOnSuccessListener(d -> {
+                    Student s = Student.fromDoc(d);
                     CurrentUser me = new CurrentUser();
                     me.uid = uid;
-                    me.fullName = d.getString("fullName");
-                    me.verified = "verified".equals(d.getString("verificationStatus"));
+                    me.fullName = s.getFullName();
+                    me.verified = s.isVerified();
                     cache = me;
                     cb.onSuccess(me);
                 })
