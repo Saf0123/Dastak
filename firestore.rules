@@ -1,0 +1,233 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ================= HELPERS (A) =================
+    function signedIn() { return request.auth != null; }
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isAdmin() { return signedIn() && me().role == 'ADMIN'; }
+    function isActive() { return signedIn() && me().accountStatus == 'ACTIVE'; }
+    function isVerified() { return isActive() && me().verificationStatus == 'VERIFIED'; }
+    function changedKeys() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // ================= UNIVERSITIES (readable before login) =================
+    match /universities/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ================= USERS (public profile; e-mail is NOT stored here) =================
+    match /users/{uid} {
+      allow get: if signedIn();
+      allow list: if isVerified() || isAdmin();
+
+      // A new account must start as an active, unverified STUDENT of a real university.
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'STUDENT'
+        && request.resource.data.accountStatus == 'ACTIVE'
+        && request.resource.data.verificationStatus == 'UNVERIFIED'
+        && exists(/databases/$(database)/documents/universities/$(request.resource.data.universityId));
+
+      allow update:
+        // 1. student edits own profile
+        if (request.auth.uid == uid
+            && changedKeys().hasOnly(['degreeProgram', 'yearOfStudy', 'hometown', 'interests']))
+        // 2. student sends a student ID for review
+        || (request.auth.uid == uid
+            && changedKeys().hasOnly(['verificationStatus', 'rejectionReason'])
+            && request.resource.data.verificationStatus == 'PENDING'
+            && resource.data.verificationStatus in ['UNVERIFIED', 'REJECTED'])
+        // 3. student verified by the university e-mail link (needs a refreshed ID token)
+        || (request.auth.uid == uid
+            && changedKeys().hasOnly(['verificationStatus', 'rejectionReason'])
+            && request.resource.data.verificationStatus == 'VERIFIED'
+            && request.auth.token.email_verified == true
+            && request.auth.token.email.lower().split('@')[1]
+               == get(/databases/$(database)/documents/universities/$(resource.data.universityId)).data.emailDomain)
+        // 4. administrator verifies, rejects or suspends
+        || (isAdmin()
+            && changedKeys().hasOnly(['verificationStatus', 'rejectionReason', 'accountStatus']));
+
+      // Each student's own "last read" markers (unread badge) - Member B
+      match /reads/{id} {
+        allow read, write: if signedIn() && request.auth.uid == uid;
+      }
+    }
+
+    // ================= VERIFICATION REQUESTS (A) =================
+    match /verificationRequests/{id} {
+      allow create: if signedIn()
+        && request.resource.data.studentId == request.auth.uid
+        && request.resource.data.status == 'PENDING'
+        && request.resource.data.method == 'STUDENT_ID';
+      allow read: if isAdmin() || (signedIn() && resource.data.studentId == request.auth.uid);
+      allow update: if isAdmin()
+        && changedKeys().hasOnly(['status', 'rejectionReason', 'reviewedBy', 'reviewedAt']);
+    }
+    match /verificationEvidence/{id} {
+      allow create: if signedIn() && request.resource.data.studentId == request.auth.uid;
+      allow read: if isAdmin() || (signedIn() && resource.data.studentId == request.auth.uid);
+      allow delete: if isAdmin();   // the ID photo is deleted after review
+    }
+
+    // ================= REPORTS (A) =================
+    match /reports/{id} {
+      allow create: if isVerified()
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.status == 'OPEN';
+      allow read: if isAdmin() || (signedIn() && resource.data.reporterId == request.auth.uid);
+      allow update: if isAdmin();
+    }
+
+    // ================= MEMBER B: GROUPS AND CHATS =================
+    function isMember(groupId) {
+      return request.auth.uid in get(/databases/$(database)/documents/groups/$(groupId)).data.memberIds;
+    }
+    function isChatParticipant(chatId) {
+      return request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+    }
+    function validMessage() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['senderId', 'senderName', 'text', 'timestamp', 'hidden'])
+        && d.senderId == request.auth.uid
+        && d.senderName is string
+        && d.text is string && d.text.size() > 0 && d.text.size() <= 1000
+        && d.timestamp == request.time
+        && d.hidden == false;
+    }
+
+    match /groups/{groupId} {
+      function joinsOnlyMe() {
+        return !(request.auth.uid in resource.data.memberIds)
+          && request.resource.data.memberIds.toSet()
+             == resource.data.memberIds.toSet().union([request.auth.uid].toSet())
+          && request.resource.data.memberCount == resource.data.memberCount + 1;
+      }
+      function leavesOnlyMe() {
+        return request.auth.uid in resource.data.memberIds
+          && request.resource.data.memberIds.toSet()
+             == resource.data.memberIds.toSet().difference([request.auth.uid].toSet())
+          && request.resource.data.memberCount == resource.data.memberCount - 1;
+      }
+
+      allow read: if isActive();            // unverified students may browse
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        // a verified student joins
+        || (isVerified() && changedKeys().hasOnly(['memberIds', 'memberCount']) && joinsOnlyMe())
+        // any active student leaves
+        || (isActive() && changedKeys().hasOnly(['memberIds', 'memberCount']) && leavesOnlyMe())
+        // a verified member updates the "last message" preview after sending
+        || (isVerified() && request.auth.uid in resource.data.memberIds
+            && changedKeys().hasOnly(['lastMessage', 'lastSenderId', 'lastSenderName', 'lastMessageTime'])
+            && request.resource.data.lastSenderId == request.auth.uid);
+
+      match /messages/{messageId} {
+        allow read: if isAdmin() || (isActive() && isMember(groupId));
+        allow create: if isVerified() && isMember(groupId) && validMessage();
+        allow update, delete: if isAdmin();
+      }
+    }
+
+    match /chats/{chatId} {
+      allow read: if isAdmin() || (isActive() && request.auth.uid in resource.data.participants);
+      allow create: if isVerified()
+        && request.resource.data.type == 'direct'
+        && request.resource.data.participants.size() == 2
+        && request.auth.uid in request.resource.data.participants
+        && request.resource.data.keys().hasOnly(['type', 'participants', 'names'])
+        && (chatId == request.resource.data.participants[0] + '_' + request.resource.data.participants[1]
+            || chatId == request.resource.data.participants[1] + '_' + request.resource.data.participants[0]);
+      allow update: if isAdmin()
+        || (isVerified() && request.auth.uid in resource.data.participants
+            && changedKeys().hasOnly(['names', 'lastMessage', 'lastSenderId', 'lastSenderName', 'lastMessageTime'])
+            && (!changedKeys().hasAny(['lastSenderId']) || request.resource.data.lastSenderId == request.auth.uid));
+
+      match /messages/{messageId} {
+        allow read: if isAdmin() || (isActive() && isChatParticipant(chatId));
+        allow create: if isVerified() && isChatParticipant(chatId) && validMessage();
+        allow update, delete: if isAdmin();
+      }
+    }
+
+    // ================= MEMBER C: Q&A AND RESOURCES =================
+    // Assumes TOP-LEVEL collections: questions, answers (with a questionId field), resourceArticles.
+    // Rules are not filters: the app hides "hidden" items on the device, so reads here do not check it.
+
+    match /questions/{questionId} {
+      // any active student may browse, including students who are not verified yet
+      allow read: if isActive();
+
+      // only a verified student may ask, as themselves, with a clean starting state
+      allow create: if isVerified()
+        && request.resource.data.keys().hasOnly(['questionId', 'title', 'details', 'topics', 'country',
+             'authorId', 'authorName', 'createdAt', 'answerCount', 'resolved', 'acceptedAnswerId', 'hidden'])
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 150
+        && request.resource.data.details is string && request.resource.data.details.size() <= 2000
+        && request.resource.data.topics is list && request.resource.data.topics.size() <= 3
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.answerCount == 0
+        && request.resource.data.resolved == false
+        && request.resource.data.hidden == false;
+
+      allow update:
+        // the author marks an answer as accepted
+        if (isVerified() && resource.data.authorId == request.auth.uid
+            && changedKeys().hasOnly(['resolved', 'acceptedAnswerId'])
+            && request.resource.data.resolved == true)
+        // a verified student's new answer raises the counter by exactly 1
+        || (isVerified() && changedKeys().hasOnly(['answerCount'])
+            && request.resource.data.answerCount == resource.data.answerCount + 1)
+        // an admin hides or unhides a question
+        || (isAdmin() && changedKeys().hasOnly(['hidden']));
+
+      allow delete: if isAdmin();
+    }
+
+    match /answers/{answerId} {
+      allow read: if isActive();
+
+      // only a verified student may answer, as themselves, on a question that exists
+      allow create: if isVerified()
+        && request.resource.data.keys().hasOnly(['answerId', 'questionId', 'authorId', 'authorName',
+             'authorVerified', 'text', 'createdAt', 'upvotes', 'upvotedBy', 'accepted', 'hidden'])
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.questionId is string
+        && exists(/databases/$(database)/documents/questions/$(request.resource.data.questionId))
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 2000
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.upvotes == 0
+        && request.resource.data.upvotedBy.size() == 0
+        && request.resource.data.accepted == false
+        && request.resource.data.hidden == false;
+
+      allow update:
+        // one upvote per student: own uid added once, counter up by exactly 1
+        if (isVerified() && changedKeys().hasOnly(['upvotes', 'upvotedBy'])
+            && !(request.auth.uid in resource.data.upvotedBy)
+            && request.resource.data.upvotedBy.size() == resource.data.upvotedBy.size() + 1
+            && request.resource.data.upvotedBy.toSet()
+               == resource.data.upvotedBy.toSet().union([request.auth.uid].toSet())
+            && request.resource.data.upvotes == resource.data.upvotes + 1)
+        // only the question's author may mark an answer as accepted
+        || (isVerified() && changedKeys().hasOnly(['accepted'])
+            && request.resource.data.accepted == true
+            && get(/databases/$(database)/documents/questions/$(resource.data.questionId)).data.authorId
+               == request.auth.uid)
+        // an admin hides or unhides an answer
+        || (isAdmin() && changedKeys().hasOnly(['hidden']));
+
+      allow delete: if isAdmin();
+    }
+
+    match /resourceArticles/{articleId} {
+      allow read: if isActive();     // unverified students may read guides
+      allow write: if isAdmin();     // only admins publish, edit or delete guides
+    }
+
+    // Everything not listed in this file is denied by default.
+  }
+}

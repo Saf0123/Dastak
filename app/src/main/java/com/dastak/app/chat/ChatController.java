@@ -130,6 +130,10 @@ public class ChatController {
     private static String preview(DocumentSnapshot d, String uid, boolean group) {
         String text = d.getString("lastMessage");
         if (text == null) return "No messages yet";
+        if (Boolean.TRUE.equals(d.getBoolean("lastMessageHidden"))
+                || "[Message removed]".equals(text)) {
+            return "Message removed";
+        }
         if (uid.equals(d.getString("lastSenderId"))) return "You: " + text;
         if (group) {
             String n = d.getString("lastSenderName");
@@ -284,7 +288,7 @@ public class ChatController {
         }
         String collection = Conversation.TYPE_GROUP.equals(type) ? "groups" : "chats";
         Map<String, Object> report = new HashMap<>();
-        report.put("targetType", "message");
+        report.put("targetType", "MESSAGE");
         report.put("targetId", collection + "/" + id + "/messages/" + messageId);
         report.put("reporterId", uid);
         report.put("reason", reason);

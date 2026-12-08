@@ -1,42 +1,189 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/dastak_bg"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="20dp">
+    android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/adminGreeting"
-        style="@style/Text.Dastak.Title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Admin dashboard" />
-
-    <TextView
-        style="@style/Text.Dastak.Body"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center"
-        android:text="Manage guides and administration." />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/publishArticleButton"
-        style="@style/Widget.Dastak.Button"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginTop="28dp"
-        android:text="Publish article"
-        android:visibility="gone" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/adminLogoutButton"
-        style="@style/Widget.Dastak.Button.Danger"
-        android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginTop="14dp"
-        android:text="Log out" />
-</LinearLayout>
+        <TextView
+            style="@style/Text.Dastak.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_tint"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:text="ADMIN PANEL"
+            android:textColor="@color/dastak_green" />
+
+        <TextView
+            android:id="@+id/adminGreeting"
+            style="@style/Text.Dastak.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Admin Dashboard" />
+
+        <TextView
+            style="@style/Text.Dastak.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Review student verifications, moderate reports, and publish community content." />
+
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/errorBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_card_error"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="14dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/errorText"
+                style="@style/Text.Dastak.Body"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/dastak_error" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/retryButton"
+                style="@style/Widget.Dastak.Button.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:minHeight="40dp"
+                android:text="Retry" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/cardPendingVerifications"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_amber"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/pendingCountText"
+                    style="@style/Text.Dastak.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="-"
+                    android:textSize="28sp" />
+
+                <TextView
+                    style="@style/Text.Dastak.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Pending verifications" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardOpenReports"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/openReportsCountText"
+                    style="@style/Text.Dastak.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="-"
+                    android:textColor="@color/dastak_green"
+                    android:textSize="28sp" />
+
+                <TextView
+                    style="@style/Text.Dastak.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Open reports" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            style="@style/Text.Dastak.Heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Moderation &amp; Content" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/verificationsButton"
+            style="@style/Widget.Dastak.Button"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:text="Verification requests" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/reportsButton"
+            style="@style/Widget.Dastak.Button"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:text="Reports" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/createGroupButton"
+            style="@style/Widget.Dastak.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:text="Create group" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/publishArticleButton"
+            style="@style/Widget.Dastak.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:text="Publish article" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/adminLogoutButton"
+            style="@style/Widget.Dastak.Button.Danger"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="24dp"
+            android:text="Log out" />
+    </LinearLayout>
+</ScrollView>

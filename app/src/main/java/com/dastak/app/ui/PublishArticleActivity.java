@@ -56,7 +56,11 @@ public class PublishArticleActivity extends AppCompatActivity {
         String today = new SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(new Date());
         binding.reviewDateHint.setText("Last reviewed will be set to " + today);
 
+        binding.publishButton.setEnabled(false);
         binding.publishButton.setOnClickListener(v -> publish());
+        AdminGuard.requireAdmin(this, admin -> {
+            if (!isFinishing() && !isDestroyed()) binding.publishButton.setEnabled(true);
+        });
     }
 
     private void publish() {
