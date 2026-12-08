@@ -1,5 +1,7 @@
 package com.dastak.app.model;
 
+import com.dastak.app.state.AccountState;
+import com.dastak.app.state.AccountStates;
 import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.DocumentSnapshot;
 
@@ -56,6 +58,11 @@ public class Student extends User {
     public String getRejectionReason() { return rejectionReason; }
 
     public boolean isVerified() { return verificationStatus == VerificationStatus.VERIFIED; }
+
+    /** STATE - returns the AccountState object representing this student's current permissions. */
+    public AccountState getState() {
+        return AccountStates.from(verificationStatus, getAccountStatus());
+    }
 
     /** Class diagram: updateProfile(degree, year, hometown, interests). Updates the local object. */
     public void updateProfile(String degree, int year, String hometown, List<String> interests) {

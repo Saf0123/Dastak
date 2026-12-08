@@ -55,8 +55,8 @@ public class CommunityController {
         CurrentUser.load(new Callback<CurrentUser>() {
             @Override
             public void onSuccess(CurrentUser me) {
-                if (!me.verified) {
-                    cb.onError("Verify your account to join groups.");
+                if (!me.state.canJoinGroup()) {
+                    cb.onError(me.state.message());
                     return;
                 }
                 db.collection("groups").document(groupId)
@@ -156,7 +156,7 @@ public class CommunityController {
                     for (DocumentSnapshot d : snap.getDocuments()) {
                         if (d.getId().equals(me)) continue;
                         Student s = Student.fromDoc(d);
-                        if (!s.isVerified()) continue;
+                        if (!s.getState().canJoinGroup()) continue;
                         if (!containsIgnoreCase(s.getHometown(), hometown)) continue;
                         if (!containsIgnoreCase(s.getCity(), city)) continue;
                         if (!hasInterest(s, interest)) continue;

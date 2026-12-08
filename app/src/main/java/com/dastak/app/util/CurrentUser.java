@@ -1,6 +1,7 @@
 package com.dastak.app.util;
 
 import com.dastak.app.model.Student;
+import com.dastak.app.state.AccountState;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -14,6 +15,7 @@ public class CurrentUser {
     public String uid;
     public String fullName;
     public boolean verified;
+    public AccountState state;
 
     private static CurrentUser cache;
 
@@ -32,8 +34,8 @@ public class CurrentUser {
             cb.onError("You are not signed in.");
             return;
         }
-        // Only reuse the cache once verified, so a newly approved student is picked up.
-        if (cache != null && uid.equals(cache.uid) && cache.verified) {
+        // Only reuse the cache once verified/active, so newly approved or unsuspended status is picked up.
+        if (cache != null && uid.equals(cache.uid) && cache.state != null && cache.state.canSendMessage()) {
             cb.onSuccess(cache);
             return;
         }
@@ -44,6 +46,7 @@ public class CurrentUser {
                     me.uid = uid;
                     me.fullName = s.getFullName();
                     me.verified = s.isVerified();
+                    me.state = s.getState();
                     cache = me;
                     cb.onSuccess(me);
                 })

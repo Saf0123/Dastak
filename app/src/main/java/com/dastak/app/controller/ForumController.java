@@ -7,6 +7,7 @@ import com.dastak.app.model.Question;
 import com.dastak.app.model.Student;
 import com.dastak.app.model.Topics;
 import com.dastak.app.model.User;
+import com.dastak.app.state.AccountState;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
@@ -134,7 +135,7 @@ public class ForumController {
             return;
         }
 
-        requireVerifiedStudent(new Callback<Student>() {
+        requireState(AccountState::canPostQuestion, new Callback<Student>() {
             @Override
             public void onSuccess(Student student) {
                 Map<String, Object> data = new HashMap<>();
@@ -174,7 +175,7 @@ public class ForumController {
             cb.onError("Write an answer first.");
             return;
         }
-        requireVerifiedStudent(new Callback<Student>() {
+        requireState(AccountState::canAnswer, new Callback<Student>() {
             @Override
             public void onSuccess(Student student) {
                 DocumentReference answerRef = db.collection("answers").document();
@@ -215,7 +216,7 @@ public class ForumController {
 
     @SuppressWarnings("unchecked")
     public void upvoteAnswer(final String answerId, final Callback<Void> cb) {
-        requireVerifiedStudent(new Callback<Student>() {
+        requireState(AccountState::canAnswer, new Callback<Student>() {
             @Override
             public void onSuccess(Student student) {
                 final String uid = student.getUserId();
@@ -246,7 +247,7 @@ public class ForumController {
     }
 
     public void acceptAnswer(final String questionId, final String answerId, final Callback<Void> cb) {
-        requireVerifiedStudent(new Callback<Student>() {
+        requireState(AccountState::canAnswer, new Callback<Student>() {
             @Override
             public void onSuccess(Student student) {
                 final DocumentReference questionRef = db.collection("questions").document(questionId);
@@ -294,32 +295,41 @@ public class ForumController {
 
     public void submitReport(final String targetType, final String targetId, final String reason,
                              final String contentPreview, final Callback<Void> cb) {
-        final String uid = ProfileController.getInstance().getCurrentUserId();
-        if (uid == null) {
-            cb.onError("You are not logged in.");
-            return;
-        }
-        String preview = contentPreview == null ? "" : contentPreview.trim();
-        if (preview.length() > 120) preview = preview.substring(0, 117) + "...";
+        requireState(AccountState::canReport, new Callback<Student>() {
+            @Override
+            public void onSuccess(Student student) {
+                String preview = contentPreview == null ? "" : contentPreview.trim();
+                if (preview.length() > 120) preview = preview.substring(0, 117) + "...";
 
-        Map<String, Object> report = new HashMap<>();
-        report.put("reporterId", uid);
-        report.put("targetType", targetType == null ? "QUESTION" : targetType.toUpperCase(Locale.ROOT));
-        report.put("targetId", targetId);
-        report.put("reason", reason);
-        report.put("status", "OPEN");
-        report.put("createdAt", FieldValue.serverTimestamp());
-        report.put("contentPreview", preview);
+                Map<String, Object> report = new HashMap<>();
+                report.put("reporterId", student.getUserId());
+                report.put("targetType", targetType == null ? "QUESTION" : targetType.toUpperCase(Locale.ROOT));
+                report.put("targetId", targetId);
+                report.put("reason", reason);
+                report.put("status", "OPEN");
+                report.put("createdAt", FieldValue.serverTimestamp());
+                report.put("contentPreview", preview);
 
-        db.collection("reports").add(report)
-                .addOnSuccessListener(r -> cb.onSuccess(null))
-                .addOnFailureListener(e -> {
-                    Log.e(TAG, "submitReport failed", e);
-                    cb.onError(AuthController.friendlyError(e));
-                });
+                db.collection("reports").add(report)
+                        .addOnSuccessListener(r -> cb.onSuccess(null))
+                        .addOnFailureListener(e -> {
+                            Log.e(TAG, "submitReport failed", e);
+                            cb.onError(AuthController.friendlyError(e));
+                        });
+            }
+
+            @Override
+            public void onError(String message) {
+                cb.onError(message);
+            }
+        });
     }
 
-    private void requireVerifiedStudent(final Callback<Student> cb) {
+    private interface StateCheck {
+        boolean allows(AccountState state);
+    }
+
+    private void requireState(final StateCheck check, final Callback<Student> cb) {
         AuthController.getInstance().loadCurrentUser(new Callback<User>() {
             @Override
             public void onSuccess(User user) {
@@ -328,8 +338,9 @@ public class ForumController {
                     return;
                 }
                 Student s = (Student) user;
-                if (!s.isVerified()) {
-                    cb.onError("Verify your account to post, answer, or vote.");
+                AccountState state = s.getState();
+                if (!check.allows(state)) {
+                    cb.onError(state.message());
                     return;
                 }
                 cb.onSuccess(s);
@@ -337,7 +348,7 @@ public class ForumController {
 
             @Override
             public void onError(String message) {
-                Log.e(TAG, "requireVerifiedStudent failed: " + message);
+                Log.e(TAG, "requireState failed: " + message);
                 cb.onError(message);
             }
         });

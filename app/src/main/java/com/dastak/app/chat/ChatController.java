@@ -141,8 +141,8 @@ public class ChatController {
         CurrentUser.load(new Callback<CurrentUser>() {
             @Override
             public void onSuccess(CurrentUser me) {
-                if (!me.verified) {
-                    cb.onError("Verify your account to message other students.");
+                if (!me.state.canSendMessage()) {
+                    cb.onError(me.state.message());
                     return;
                 }
                 final String chatId = directChatId(me.uid, otherUid);
@@ -214,8 +214,8 @@ public class ChatController {
         CurrentUser.load(new Callback<CurrentUser>() {
             @Override
             public void onSuccess(CurrentUser me) {
-                if (!me.verified) {
-                    cb.onError("Verify your account to send messages.");
+                if (!me.state.canSendMessage()) {
+                    cb.onError(me.state.message());
                     return;
                 }
                 final DocumentReference conv = convRef(type, id);
