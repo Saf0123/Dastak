@@ -4,11 +4,11 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.dastak.app.controller.AuthController;
-import com.dastak.app.controller.Callback;
 import com.dastak.app.databinding.ActivitySplashBinding;
 import com.dastak.app.model.User;
 import com.dastak.app.util.AuthRouter;
@@ -18,14 +18,19 @@ import com.dastak.app.util.UiUtils;
 public class SplashActivity extends AppCompatActivity {
     private static final long SPLASH_MILLIS = 1200;
 
+    private ActivitySplashBinding binding;
     private final AuthController authController = AuthController.getInstance();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        ActivitySplashBinding binding = ActivitySplashBinding.inflate(getLayoutInflater());
+        binding = ActivitySplashBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         UiUtils.applyInsets(binding.getRoot());
+        binding.retryButton.setOnClickListener(v -> {
+            binding.retryButton.setVisibility(View.GONE);
+            route();
+        });
         new Handler(Looper.getMainLooper()).postDelayed(this::route, SPLASH_MILLIS);
     }
 
@@ -34,7 +39,7 @@ public class SplashActivity extends AppCompatActivity {
             openLogin();
             return;
         }
-        authController.loadCurrentUser(new Callback<User>() {
+        authController.loadCurrentUser(new AuthController.LoadUserCallback() {
             @Override public void onSuccess(User user) {
                 if (user.isActive()) {
                     AuthRouter.openHomeFor(SplashActivity.this, user);
@@ -43,9 +48,17 @@ public class SplashActivity extends AppCompatActivity {
                     openLogin();
                 }
             }
-            @Override public void onError(String message) {
+            @Override public void onProfileMissing() {
                 authController.logout();
                 openLogin();
+            }
+            @Override public void onNetworkOrUnavailable() {
+                UiUtils.toast(SplashActivity.this, "No connection");
+                binding.retryButton.setVisibility(View.VISIBLE);
+            }
+            @Override public void onError(String message) {
+                UiUtils.toast(SplashActivity.this, message);
+                binding.retryButton.setVisibility(View.VISIBLE);
             }
         });
     }

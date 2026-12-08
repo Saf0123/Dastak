@@ -1,5 +1,7 @@
 package com.dastak.app.controller;
 
+import android.util.Log;
+
 import com.dastak.app.community.CommunityController;
 import com.dastak.app.model.Student;
 import com.dastak.app.model.StudyStatus;
@@ -105,7 +107,8 @@ public class AuthController {
                                     VerificationStatus.UNVERIFIED, "")))
                             .addOnFailureListener(e -> {
                                 // Do not leave a half-created account behind.
-                                firebaseUser.delete();
+                                firebaseUser.delete().addOnFailureListener(delErr ->
+                                        Log.e("Dastak", "Failed to roll back Auth user after Firestore profile write failed", delErr));
                                 cb.onError(friendlyError(e));
                             });
                 })
@@ -148,6 +151,13 @@ public class AuthController {
                 });
     }
 
+    public interface LoadUserCallback {
+        void onSuccess(User user);
+        void onProfileMissing();
+        void onNetworkOrUnavailable();
+        void onError(String message);
+    }
+
     /** Loads the signed-in user's profile document (Student or Administrator). */
     public void loadCurrentUser(final Callback<User> cb) {
         final FirebaseUser firebaseUser = auth.getCurrentUser();
@@ -158,6 +168,28 @@ public class AuthController {
                     cb.onSuccess(UserMapper.fromDocument(doc, firebaseUser.getEmail()));
                 })
                 .addOnFailureListener(e -> cb.onError(friendlyError(e)));
+    }
+
+    /** Splash-aware profile load that distinguishes network/unavailable errors from missing profiles. */
+    public void loadCurrentUser(final LoadUserCallback cb) {
+        final FirebaseUser firebaseUser = auth.getCurrentUser();
+        if (firebaseUser == null) { cb.onProfileMissing(); return; }
+        db.collection("users").document(firebaseUser.getUid()).get()
+                .addOnSuccessListener((DocumentSnapshot doc) -> {
+                    if (!doc.exists()) { cb.onProfileMissing(); return; }
+                    cb.onSuccess(UserMapper.fromDocument(doc, firebaseUser.getEmail()));
+                })
+                .addOnFailureListener(e -> {
+                    String msg = friendlyError(e);
+                    if (isNetworkOrUnavailable(e)) cb.onNetworkOrUnavailable();
+                    else cb.onError(msg);
+                });
+    }
+
+    private static boolean isNetworkOrUnavailable(Exception e) {
+        if (e instanceof FirebaseNetworkException) return true;
+        return e instanceof FirebaseFirestoreException
+                && ((FirebaseFirestoreException) e).getCode() == FirebaseFirestoreException.Code.UNAVAILABLE;
     }
 
     /** Sends a password reset link (Forgot Password screen). */
@@ -194,6 +226,11 @@ public class AuthController {
      * student's university, and then marks the student VERIFIED in Firestore.
      */
     public void verifyUniversityEmail(final Student student, final Callback<Void> cb) {
+        verifyUniversityEmail(student, cb, null);
+    }
+
+    public void verifyUniversityEmail(final Student student, final Callback<Void> cb,
+                                      final Callback<String> warningCb) {
         final FirebaseUser user = auth.getCurrentUser();
         if (user == null) { cb.onError("You are not logged in."); return; }
         user.reload()
@@ -211,7 +248,7 @@ public class AuthController {
                             // The security rules read the e-mail_verified flag from the ID token,
                             // so force a refresh before writing.
                             user.getIdToken(true)
-                                    .addOnSuccessListener(t -> markVerified(student, cb))
+                                    .addOnSuccessListener(t -> markVerified(student, cb, warningCb))
                                     .addOnFailureListener(e -> cb.onError(friendlyError(e)));
                         }
                         @Override public void onError(String message) { cb.onError(message); }
@@ -220,7 +257,8 @@ public class AuthController {
                 .addOnFailureListener(e -> cb.onError(friendlyError(e)));
     }
 
-    private void markVerified(final Student student, final Callback<Void> cb) {
+    private void markVerified(final Student student, final Callback<Void> cb,
+                              final Callback<String> warningCb) {
         Map<String, Object> update = new HashMap<>();
         update.put("verificationStatus", VerificationStatus.VERIFIED.name());
         update.put("rejectionReason", "");
@@ -236,6 +274,8 @@ public class AuthController {
                                     cb.onSuccess(null);
                                 }
                                 @Override public void onError(String message) {
+                                    Log.w("Dastak", "autoJoinDefaultGroups failed after verification: " + message);
+                                    if (warningCb != null) warningCb.onSuccess(message);
                                     cb.onSuccess(null);
                                 }
                             });
@@ -251,6 +291,7 @@ public class AuthController {
 
     /** Turns Firebase exceptions into short messages for the user. */
     public static String friendlyError(Exception e) {
+        Log.e("Dastak", "friendlyError", e);
         if (e instanceof FirebaseAuthWeakPasswordException) return "That password is too weak. Use at least 8 characters.";
         if (e instanceof FirebaseAuthUserCollisionException) return "An account with this e-mail already exists.";
         if (e instanceof FirebaseAuthInvalidUserException) return "Incorrect e-mail or password.";

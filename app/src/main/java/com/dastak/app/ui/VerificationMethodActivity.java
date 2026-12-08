@@ -2,6 +2,7 @@ package com.dastak.app.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 
 import androidx.activity.OnBackPressedCallback;
@@ -72,10 +73,14 @@ public class VerificationMethodActivity extends AppCompatActivity {
                             select(METHOD_ID);
                         }
                     }
-                    @Override public void onError(String message) { /* keep both options */ }
+                    @Override public void onError(String message) {
+                        Log.w("Dastak", "checkEmailDomain getUniversity failed: " + message);
+                    }
                 });
             }
-            @Override public void onError(String message) { /* keep both options */ }
+            @Override public void onError(String message) {
+                Log.w("Dastak", "checkEmailDomain loadCurrentUser failed: " + message);
+            }
         });
     }
 
