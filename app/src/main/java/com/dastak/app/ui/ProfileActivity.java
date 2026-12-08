@@ -12,6 +12,7 @@ import com.dastak.app.controller.Callback;
 import com.dastak.app.controller.ProfileController;
 import com.dastak.app.databinding.ActivityProfileBinding;
 import com.dastak.app.model.Student;
+import com.dastak.app.state.AccountState;
 import com.dastak.app.util.UiUtils;
 import com.google.android.material.chip.Chip;
 
@@ -92,19 +93,9 @@ public class ProfileActivity extends AppCompatActivity {
             for (String interest : s.getInterests()) binding.interestsGroup.addView(interestChip(interest));
         }
 
-        switch (s.getVerificationStatus()) {
-            case VERIFIED:
-                setBadge("Verified student", R.drawable.bg_pill_amber_solid);
-                break;
-            case PENDING:
-                setBadge("Verification pending", R.drawable.bg_pill_white);
-                break;
-            case REJECTED:
-                setBadge("Verification rejected", R.drawable.bg_pill_white);
-                break;
-            default:
-                setBadge(isOwn ? "Not verified - tap to verify" : "Not verified", R.drawable.bg_pill_white);
-        }
+        AccountState state = s.getState();
+        setBadge(state.profileBadge(isOwn),
+                state.showsVerified() ? R.drawable.bg_pill_amber_solid : R.drawable.bg_pill_white);
     }
 
     private void setBadge(String text, int backgroundRes) {
@@ -126,16 +117,8 @@ public class ProfileActivity extends AppCompatActivity {
 
     private void openVerification() {
         if (current == null) return;
-        switch (current.getVerificationStatus()) {
-            case VERIFIED:
-                break;
-            case PENDING:
-            case REJECTED:
-                startActivity(new Intent(this, VerificationStatusActivity.class));
-                break;
-            default:
-                startActivity(new Intent(this, VerificationMethodActivity.class));
-        }
+        Class<?> next = current.getState().nextAction();
+        if (next != null) startActivity(new Intent(this, next));
     }
 
     private void logout() {

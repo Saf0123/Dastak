@@ -36,7 +36,7 @@ public class SplashActivity extends AppCompatActivity {
         }
         authController.loadCurrentUser(new Callback<User>() {
             @Override public void onSuccess(User user) {
-                if (user.isActive()) {
+                if (user.getState().canBrowse()) {
                     AuthRouter.openHomeFor(SplashActivity.this, user);
                 } else {
                     authController.logout();

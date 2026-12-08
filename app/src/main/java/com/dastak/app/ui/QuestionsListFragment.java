@@ -214,9 +214,8 @@ public class QuestionsListFragment extends Fragment {
     }
 
     private void onAskClicked() {
-        if (currentStudent != null && !currentStudent.isVerified()) {
-            VerificationPromptHelper.show(requireContext(),
-                    "Only verified students can ask questions.");
+        if (currentStudent != null && !currentStudent.getState().canPostQuestion()) {
+            VerificationPromptHelper.show(requireContext(), currentStudent.getState().message());
             return;
         }
         NavHostFragment.findNavController(this).navigate(R.id.askQuestionFragment);

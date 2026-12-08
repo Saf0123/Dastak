@@ -116,9 +116,8 @@ public class AskQuestionFragment extends Fragment {
     }
 
     private void submitQuestion() {
-        if (currentStudent != null && !currentStudent.isVerified()) {
-            VerificationPromptHelper.show(requireContext(),
-                    "Only verified students can ask questions.");
+        if (currentStudent != null && !currentStudent.getState().canPostQuestion()) {
+            VerificationPromptHelper.show(requireContext(), currentStudent.getState().message());
             return;
         }
         String title = titleInput.getText() == null ? "" : titleInput.getText().toString().trim();

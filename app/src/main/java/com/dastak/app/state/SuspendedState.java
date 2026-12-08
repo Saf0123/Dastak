@@ -13,4 +13,10 @@ public class SuspendedState implements AccountState {
     public String message() {
         return "Your account has been suspended. Please contact support.";
     }
+
+    @Override public String statusTitle() { return "Account suspended"; }
+    @Override public String statusBody() { return message(); }
+    @Override public String actionLabel() { return ""; }
+    @Override public String profileBadge(boolean isOwn) { return "Account suspended"; }
+    @Override public Class<?> nextAction() { return null; }
 }

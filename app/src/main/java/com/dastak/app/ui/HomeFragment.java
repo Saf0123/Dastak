@@ -23,6 +23,7 @@ import com.dastak.app.model.Question;
 import com.dastak.app.model.Student;
 import com.dastak.app.model.Topics;
 import com.dastak.app.model.User;
+import com.dastak.app.state.AccountState;
 import com.dastak.app.util.NavArgs;
 import com.dastak.app.util.UiUtils;
 
@@ -66,9 +67,8 @@ public class HomeFragment extends Fragment {
                 NavHostFragment.findNavController(this).navigate(R.id.studentSearchFragment));
 
         binding.cardAskQuestion.setOnClickListener(v -> {
-            if (currentStudent != null && !currentStudent.isVerified()) {
-                VerificationPromptHelper.show(requireContext(),
-                        "Only verified students can ask questions.");
+            if (currentStudent != null && !currentStudent.getState().canPostQuestion()) {
+                VerificationPromptHelper.show(requireContext(), currentStudent.getState().message());
                 return;
             }
             NavHostFragment.findNavController(this).navigate(R.id.askQuestionFragment);
@@ -123,35 +123,22 @@ public class HomeFragment extends Fragment {
 
     private void bindStudent(Student s) {
         binding.statusText.setText(s.getUniversityName() + " \u00b7 " + s.getCity());
-        if (s.isVerified()) {
+        final AccountState state = s.getState();
+        if (state.showsVerified()) {
             binding.verifiedPill.setVisibility(View.VISIBLE);
             binding.verifyCard.setVisibility(View.GONE);
             return;
         }
         binding.verifiedPill.setVisibility(View.GONE);
         binding.verifyCard.setVisibility(View.VISIBLE);
-        final Class<?> target;
-        switch (s.getVerificationStatus()) {
-            case PENDING:
-                binding.verifyTitle.setText("Verification under review");
-                binding.verifyBody.setText("An admin is reviewing your student ID.");
-                binding.verifyButton.setText("View status");
-                target = VerificationStatusActivity.class;
-                break;
-            case REJECTED:
-                binding.verifyTitle.setText("Verification rejected");
-                binding.verifyBody.setText("See why and try again.");
-                binding.verifyButton.setText("View details");
-                target = VerificationStatusActivity.class;
-                break;
-            default:
-                binding.verifyTitle.setText("Verify your account");
-                binding.verifyBody.setText("Only verified students can chat, search and post questions.");
-                binding.verifyButton.setText("Verify now");
-                target = VerificationMethodActivity.class;
-        }
-        binding.verifyButton.setOnClickListener(v ->
-                startActivity(new Intent(requireContext(), target)));
+        binding.verifyTitle.setText(state.statusTitle());
+        binding.verifyBody.setText(state.statusBody());
+        binding.verifyButton.setText(state.actionLabel());
+        final Class<?> target = state.nextAction();
+        binding.verifyButton.setVisibility(target == null ? View.GONE : View.VISIBLE);
+        binding.verifyButton.setOnClickListener(v -> {
+            if (target != null) startActivity(new Intent(requireContext(), target));
+        });
     }
 
     private void loadMyGroups(final String uid) {

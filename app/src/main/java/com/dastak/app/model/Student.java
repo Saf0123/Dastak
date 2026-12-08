@@ -60,6 +60,7 @@ public class Student extends User {
     public boolean isVerified() { return verificationStatus == VerificationStatus.VERIFIED; }
 
     /** STATE - returns the AccountState object representing this student's current permissions. */
+    @Override
     public AccountState getState() {
         return AccountStates.from(verificationStatus, getAccountStatus());
     }

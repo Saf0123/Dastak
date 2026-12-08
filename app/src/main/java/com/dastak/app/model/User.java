@@ -1,5 +1,8 @@
 package com.dastak.app.model;
 
+import com.dastak.app.state.AccountState;
+import com.dastak.app.state.AccountStates;
+
 import java.util.Date;
 
 /**
@@ -33,6 +36,11 @@ public abstract class User {
     public Date getCreatedAt() { return createdAt; }
 
     public boolean isActive() { return accountStatus == AccountStatus.ACTIVE; }
+
+    /** STATE - permission/UI state for this account (overridden by Student). */
+    public AccountState getState() {
+        return AccountStates.from(VerificationStatus.VERIFIED, accountStatus);
+    }
 
     /** Returns "STUDENT" or "ADMIN". */
     public abstract String getRole();

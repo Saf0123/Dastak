@@ -125,9 +125,9 @@ public class AuthController {
                     failedAttempts = 0;
                     loadCurrentUser(new Callback<User>() {
                         @Override public void onSuccess(User user) {
-                            if (!user.isActive()) {
+                            if (!user.getState().canBrowse()) {
                                 auth.signOut();
-                                cb.onError("Your account has been suspended. Please contact support.");
+                                cb.onError(user.getState().message());
                             } else {
                                 cb.onSuccess(user);
                             }

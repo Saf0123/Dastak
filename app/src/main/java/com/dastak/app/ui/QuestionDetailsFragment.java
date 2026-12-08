@@ -221,9 +221,11 @@ public class QuestionDetailsFragment extends Fragment {
     }
 
     private boolean ensureVerified(String actionLabel) {
-        if (currentStudent != null && currentStudent.isVerified()) return true;
-        VerificationPromptHelper.show(requireContext(),
-                "Only verified students can " + actionLabel + ".");
+        if (currentStudent != null && currentStudent.getState().canAnswer()) return true;
+        String msg = currentStudent != null
+                ? currentStudent.getState().message()
+                : "Only verified students can " + actionLabel + ".";
+        VerificationPromptHelper.show(requireContext(), msg);
         return false;
     }
 

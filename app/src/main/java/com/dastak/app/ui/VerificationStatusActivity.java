@@ -12,6 +12,7 @@ import com.dastak.app.controller.Callback;
 import com.dastak.app.controller.ProfileController;
 import com.dastak.app.databinding.ActivityVerificationStatusBinding;
 import com.dastak.app.model.Student;
+import com.dastak.app.state.AccountState;
 import com.dastak.app.util.AuthRouter;
 import com.dastak.app.util.UiUtils;
 
@@ -63,23 +64,20 @@ public class VerificationStatusActivity extends AppCompatActivity {
         binding.pendingGroup.setVisibility(View.GONE);
         binding.verifiedGroup.setVisibility(View.GONE);
         binding.rejectedGroup.setVisibility(View.GONE);
-        switch (student.getVerificationStatus()) {
-            case PENDING:
-                showStepper();
-                binding.pendingGroup.setVisibility(View.VISIBLE);
-                break;
-            case VERIFIED:
-                binding.verifiedGroup.setVisibility(View.VISIBLE);
-                break;
-            case REJECTED:
-                String reason = student.getRejectionReason();
-                binding.rejectionReasonText.setText(reason == null || reason.isEmpty()
-                        ? "No reason was given." : reason);
-                binding.rejectedGroup.setVisibility(View.VISIBLE);
-                break;
-            default: // UNVERIFIED: nothing to show yet, send the student to choose a method
-                startActivity(new Intent(this, VerificationMethodActivity.class));
-                finish();
+        AccountState state = student.getState();
+        if (state.showsPending()) {
+            showStepper();
+            binding.pendingGroup.setVisibility(View.VISIBLE);
+        } else if (state.showsVerified()) {
+            binding.verifiedGroup.setVisibility(View.VISIBLE);
+        } else if (state.showsRejected()) {
+            String reason = student.getRejectionReason();
+            binding.rejectionReasonText.setText(reason == null || reason.isEmpty()
+                    ? "No reason was given." : reason);
+            binding.rejectedGroup.setVisibility(View.VISIBLE);
+        } else if (state.nextAction() != null) {
+            startActivity(new Intent(this, state.nextAction()));
+            finish();
         }
     }
 

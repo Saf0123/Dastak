@@ -13,4 +13,11 @@ public class PendingState implements AccountState {
     public String message() {
         return "Your verification is being reviewed.";
     }
+
+    @Override public boolean showsPending() { return true; }
+    @Override public String statusTitle() { return "Verification under review"; }
+    @Override public String statusBody() { return "An admin is reviewing your student ID."; }
+    @Override public String actionLabel() { return "View status"; }
+    @Override public String profileBadge(boolean isOwn) { return "Verification pending"; }
+    @Override public Class<?> nextAction() { return AccountState.statusScreen(); }
 }

@@ -13,4 +13,11 @@ public class RejectedState implements AccountState {
     public String message() {
         return "Your verification was rejected. Please resubmit your student ID.";
     }
+
+    @Override public boolean showsRejected() { return true; }
+    @Override public String statusTitle() { return "Verification rejected"; }
+    @Override public String statusBody() { return "See why and try again."; }
+    @Override public String actionLabel() { return "View details"; }
+    @Override public String profileBadge(boolean isOwn) { return "Verification rejected"; }
+    @Override public Class<?> nextAction() { return AccountState.statusScreen(); }
 }
