@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dastak_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp">
+
+            <ImageButton
+                android:id="@+id/backButton"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Back"
+                android:src="@drawable/ic_back"
+                app:tint="@color/dastak_ink" />
+
+            <TextView
+                style="@style/Text.Dastak.Heading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="Edit profile" />
+        </FrameLayout>
+
+        <TextView
+            style="@style/Text.Dastak.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="University" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/universityLayout"
+            style="@style/Widget.Dastak.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            app:startIconDrawable="@drawable/ic_school"
+            android:enabled="false"
+            app:boxBackgroundColor="#EFEDE6"
+            app:endIconDrawable="@drawable/ic_lock"
+            app:endIconMode="custom">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/universityInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:enabled="false"
+                android:hint=""
+                android:inputType="text"
+                android:maxLines="1"
+                android:textColor="@color/dastak_ink"
+                android:textColorHint="@color/dastak_hint"
+                android:textSize="14sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView
+            style="@style/Text.Dastak.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="City" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/cityLayout"
+            style="@style/Widget.Dastak.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            app:startIconDrawable="@drawable/ic_pin"
+            android:enabled="false"
+            app:boxBackgroundColor="#EFEDE6"
+            app:endIconDrawable="@drawable/ic_lock"
+            app:endIconMode="custom">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/cityInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:enabled="false"
+                android:hint=""
+                android:inputType="text"
+                android:maxLines="1"
+                android:textColor="@color/dastak_ink"
+                android:textColorHint="@color/dastak_hint"
+                android:textSize="14sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView
+            style="@style/Text.Dastak.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Degree program" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/degreeLayout"
+            style="@style/Widget.Dastak.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            app:startIconDrawable="@drawable/ic_book">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/degreeInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="e.g. BSc Computer Science"
+                android:inputType="textCapWords"
+                android:maxLines="1"
+                android:textColor="@color/dastak_ink"
+                android:textColorHint="@color/dastak_hint"
+                android:textSize="14sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView
+            style="@style/Text.Dastak.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Year of study" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/yearLayout"
+            style="@style/Widget.Dastak.TextInput.Dropdown"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            app:startIconDrawable="@drawable/ic_school">
+
+            <AutoCompleteTextView
+                android:id="@+id/yearInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Select your year"
+                android:inputType="none"
+                android:textColor="@color/dastak_ink"
+                android:textColorHint="@color/dastak_hint"
+                android:textSize="14sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            style="@style/Text.Dastak.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Hometown" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/hometownLayout"
+            style="@style/Widget.Dastak.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            app:startIconDrawable="@drawable/ic_home">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/hometownInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="e.g. Lahore"
+                android:inputType="textCapWords"
+                android:maxLines="1"
+                android:textColor="@color/dastak_ink"
+                android:textColorHint="@color/dastak_hint"
+                android:textSize="14sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            style="@style/Text.Dastak.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Interests" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/interestsGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            app:chipSpacingHorizontal="6dp" />
+
+        <TextView
+            style="@style/Text.Dastak.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="University and city are set from your university."
+            android:textSize="11sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/saveButton"
+            style="@style/Widget.Dastak.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Save changes" />
+
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:indeterminateTint="@color/dastak_green"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

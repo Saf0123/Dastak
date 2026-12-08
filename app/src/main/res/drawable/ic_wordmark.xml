@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="260dp" android:height="52dp" android:viewportWidth="260" android:viewportHeight="52">
+    <group android:translateX="-58" android:translateY="-242">
+        <path  android:strokeColor="@color/dastak_green" android:strokeWidth="8" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M62,246 H74 Q92,246 92,268 Q92,290 74,290 H62 Z" />
+        <path  android:strokeColor="@color/dastak_green" android:strokeWidth="8" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M108,290 V270 Q108,256 123,246 Q138,256 138,270 V290" />
+        <path  android:strokeColor="@color/dastak_green" android:strokeWidth="8" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M178,253 Q176,246 166,246 Q152,246 152,257 Q152,267 166,268 Q180,270 180,280 Q180,290 166,290 Q155,290 152,283" />
+        <path  android:strokeColor="@color/dastak_green" android:strokeWidth="8" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M194,246 H224 M209,246 V290" />
+        <path android:fillColor="@color/dastak_amber" android:strokeColor="@color/dastak_green" android:strokeWidth="8" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M240,290 V270 Q240,256 255,246 Q270,256 270,270 V290 Z" />
+        <path  android:strokeColor="@color/dastak_green" android:strokeWidth="8" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M286,246 V290 M313,246 L286,269 M297,262 L314,290" />
+    </group>
+</vector>

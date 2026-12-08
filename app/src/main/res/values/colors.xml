@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="dastak_green">#0B6B4F</color>
+    <color name="dastak_green_dark">#09563F</color>
+    <color name="dastak_amber">#F2A93B</color>
+    <color name="dastak_amber_dark">#B87500</color>
+    <color name="dastak_ink">#1F2A37</color>
+    <color name="dastak_bg">#F7F5F0</color>
+    <color name="dastak_border">#E3DED2</color>
+    <color name="dastak_muted">#6B7280</color>
+    <color name="dastak_hint">#9AA1AB</color>
+    <color name="dastak_error">#C0392B</color>
+    <color name="dastak_tint">#E3F1EC</color>
+    <color name="dastak_amber_tint">#FDF0D9</color>
+    <color name="dastak_error_tint">#FBE9E7</color>
+    <color name="white">#FFFFFF</color>
 </resources>

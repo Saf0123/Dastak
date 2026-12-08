@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp" android:height="160dp" android:viewportWidth="140" android:viewportHeight="160">
+    <group android:translateX="-120" android:translateY="-45">
+        <path android:fillColor="@color/dastak_green" android:pathData="M140,175 L140,105 Q140,70 190,45 Q240,70 240,105 L240,175 Z" />
+        <path android:fillColor="@color/dastak_amber" android:pathData="M160,175 L160,112 Q160,88 190,70 Q220,88 220,112 L220,175 Z" />
+        <path android:fillColor="@color/dastak_green_dark" android:pathData="M160,175 L160,112 Q160,94 178,80 L180,80 L180,175 Z" />
+        <path android:strokeColor="@color/dastak_amber" android:strokeWidth="2" android:pathData="M176,140 a6,6 0 1,0 -12,0 a6,6 0 1,0 12,0" />
+        <path android:fillColor="@color/dastak_amber" android:pathData="M172,132 a2,2 0 1,0 -4,0 a2,2 0 1,0 4,0" />
+        <path android:fillColor="@color/dastak_green" android:pathData="M121.5,175 L258.5,175 A1.5,1.5 0 0 1 258.5,178 L121.5,178 A1.5,1.5 0 0 1 121.5,175 Z" />
+        <path android:fillColor="@color/dastak_amber" android:fillAlpha="0.35" android:pathData="M192,178 L222,178 L248,204 L178,204 Z" />
+    </group>
+</vector>

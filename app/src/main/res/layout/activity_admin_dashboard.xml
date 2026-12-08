@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dastak_bg"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/adminGreeting"
+        style="@style/Text.Dastak.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Admin dashboard" />
+
+    <TextView
+        style="@style/Text.Dastak.Body"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="Placeholder - built in Phase 5." />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/adminLogoutButton"
+        style="@style/Widget.Dastak.Button.Danger"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="Log out" />
+</LinearLayout>

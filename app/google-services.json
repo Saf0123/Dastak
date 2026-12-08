@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "72391312239",
+    "project_id": "dastak-2cc24",
+    "storage_bucket": "dastak-2cc24.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:72391312239:android:19a9b432ab2d96f0b25e9a",
+        "android_client_info": {
+          "package_name": "com.dastak.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA20y5LxHLT-QFCw6x9nK5GrUgiIlh_KHc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
