@@ -16,19 +16,23 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.dastak.app.R;
 import com.dastak.app.model.Conversation;
+import com.dastak.app.model.Message;
 import com.dastak.app.util.Callback;
 import com.dastak.app.util.NavArgs;
 import com.dastak.app.util.UiUtils;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /** Screen 5: Chat List (ChatScreen.showConversationList, ChatController.getConversations). */
-public class ChatListFragment extends Fragment {
+public class ChatListFragment extends Fragment implements MessageObserver {
     private final ChatController controller = new ChatController();
 
     private ConversationAdapter adapter;
     private TextView empty;
     private ProgressBar progress;
+    private final List<ConversationSubject> attachedSubjects = new ArrayList<>();
+    private long latestKnownMessageTime = 0L;
 
     @Nullable
     @Override
@@ -60,13 +64,27 @@ public class ChatListFragment extends Fragment {
     @Override
     public void onStart() {
         super.onStart();
-        progress.setVisibility(View.VISIBLE);
+        loadConversations(true);
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        detachAll();
+    }
+
+    private void loadConversations(final boolean showSpinner) {
+        if (showSpinner) progress.setVisibility(View.VISIBLE);
         controller.getConversations(new Callback<List<Conversation>>() {
             @Override
             public void onSuccess(List<Conversation> result) {
                 if (!isAdded()) return;
                 progress.setVisibility(View.GONE);
+                for (Conversation c : result) {
+                    if (c.lastTime > latestKnownMessageTime) latestKnownMessageTime = c.lastTime;
+                }
                 showConversationList(result);
+                attachToConversations(result);
             }
 
             @Override
@@ -76,6 +94,38 @@ public class ChatListFragment extends Fragment {
                 UiUtils.toast(getContext(), message);
             }
         });
+    }
+
+    private void attachToConversations(List<Conversation> conversations) {
+        detachAll();
+        for (Conversation c : conversations) {
+            ConversationSubject s = ConversationRegistry.getInstance().get(c.type, c.id);
+            s.attach(this);
+            attachedSubjects.add(s);
+        }
+    }
+
+    private void detachAll() {
+        for (ConversationSubject s : attachedSubjects) {
+            s.detach(this);
+        }
+        attachedSubjects.clear();
+    }
+
+    @Override
+    public void onMessagesChanged(List<Message> messages) {
+        if (!isAdded() || messages == null || messages.isEmpty()) return;
+        Message latest = messages.get(messages.size() - 1);
+        if (latest.timestamp > latestKnownMessageTime) {
+            latestKnownMessageTime = latest.timestamp;
+            loadConversations(false);
+        }
+    }
+
+    @Override
+    public void onError(String message) {
+        if (!isAdded()) return;
+        UiUtils.toast(getContext(), message);
     }
 
     public void showConversationList(List<Conversation> conversations) {

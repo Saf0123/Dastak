@@ -22,7 +22,6 @@ import com.dastak.app.util.Callback;
 import com.dastak.app.util.CurrentUser;
 import com.dastak.app.util.NavArgs;
 import com.dastak.app.util.UiUtils;
-import com.google.firebase.firestore.ListenerRegistration;
 
 import java.util.List;
 
@@ -30,7 +29,7 @@ import java.util.List;
  * Screen 6: one Chat screen for both group and one-to-one chat.
  * Arguments: convType ("group" or "direct"), convId, title, subtitle (see NavArgs.chat).
  */
-public class ChatFragment extends Fragment {
+public class ChatFragment extends Fragment implements MessageObserver {
     private final ChatController controller = new ChatController();
 
     private String convType;
@@ -42,7 +41,7 @@ public class ChatFragment extends Fragment {
     private RecyclerView list;
     private EditText input;
     private TextView empty;
-    private ListenerRegistration registration;
+    private ConversationSubject subject;
 
     /** Used by the Student Profile screen's Message button (ChatScreen.startDirectChat). */
     public static void startDirectChat(final Fragment from, final String otherUid, final String otherName) {
@@ -113,30 +112,31 @@ public class ChatFragment extends Fragment {
     public void onStart() {
         super.onStart();
         if (convType == null || convId == null) return;
-        registration = controller.getMessages(convType, convId, new ChatController.MessagesListener() {
-            @Override
-            public void onMessages(List<Message> messages) {
-                if (!isAdded()) return;
-                showMessages(messages);
-            }
-
-            @Override
-            public void onError(String message) {
-                if (!isAdded()) return;
-                UiUtils.toast(getContext(), message);
-            }
-        });
+        subject = ConversationRegistry.getInstance().get(convType, convId);
+        subject.attach(this);
         controller.markRead(convType, convId);
     }
 
     @Override
     public void onStop() {
         super.onStop();
-        if (registration != null) {
-            registration.remove(); // stop listening when the screen is not visible
-            registration = null;
+        if (subject != null) {
+            subject.detach(this);
+            subject = null;
         }
         if (convType != null && convId != null) controller.markRead(convType, convId);
+    }
+
+    @Override
+    public void onMessagesChanged(List<Message> messages) {
+        if (!isAdded()) return;
+        showMessages(messages);
+    }
+
+    @Override
+    public void onError(String message) {
+        if (!isAdded()) return;
+        UiUtils.toast(getContext(), message);
     }
 
     public void showMessages(List<Message> messages) {
