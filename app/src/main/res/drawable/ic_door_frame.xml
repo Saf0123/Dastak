@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp" android:height="160dp" android:viewportWidth="140" android:viewportHeight="160">
+    <group android:translateX="-120" android:translateY="-45">
+        <path android:fillColor="@color/dastak_bg" android:pathData="M140,175 L140,105 Q140,70 190,45 Q240,70 240,105 L240,175 Z" />
+        <path android:fillColor="@color/dastak_bg" android:pathData="M121.5,175 L258.5,175 A1.5,1.5 0 0 1 258.5,178 L121.5,178 A1.5,1.5 0 0 1 121.5,175 Z" />
+    </group>
+</vector>
