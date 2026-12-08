@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TEMPORARY, do not commit. C builds the real nav graph. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:startDestination="@id/groupsListFragment">
+
+    <fragment
+        android:id="@+id/groupsListFragment"
+        android:name="com.dastak.app.community.GroupsListFragment"
+        android:label="Groups"
+        tools:layout="@layout/fragment_groups_list" />
+
+    <fragment
+        android:id="@+id/groupDetailsFragment"
+        android:name="com.dastak.app.community.GroupDetailsFragment"
+        android:label="Group"
+        tools:layout="@layout/fragment_group_details" />
+
+    <fragment
+        android:id="@+id/studentSearchFragment"
+        android:name="com.dastak.app.community.StudentSearchFragment"
+        android:label="Find students"
+        tools:layout="@layout/fragment_student_search" />
+
+    <fragment
+        android:id="@+id/studentProfileFragment"
+        android:name="com.dastak.app.community.StudentProfileFragment"
+        android:label="Student profile"
+        tools:layout="@layout/fragment_student_profile" />
+
+    <fragment
+        android:id="@+id/chatListFragment"
+        android:name="com.dastak.app.chat.ChatListFragment"
+        android:label="Chats"
+        tools:layout="@layout/fragment_chat_list" />
+
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="com.dastak.app.chat.ChatFragment"
+        android:label="Chat"
+        tools:layout="@layout/fragment_chat" />
+</navigation>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TEMPORARY, do not commit. Item ids must equal the nav graph destination ids. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/groupsListFragment"
+        android:icon="@drawable/cm_ic_group"
+        android:title="Groups" />
+    <item
+        android:id="@+id/chatListFragment"
+        android:icon="@drawable/cm_ic_message"
+        android:title="Chats" />
+</menu>

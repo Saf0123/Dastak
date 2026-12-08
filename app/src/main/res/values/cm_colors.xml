@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cm_green_light">#E3F0EA</color>
+    <color name="cm_amber_light">#FDF0DA</color>
+    <color name="cm_text_muted">#6B7280</color>
+    <color name="cm_input_bg">#ECE8DC</color>
+    <color name="cm_sender_amber">#B7791F</color>
+    <color name="cm_sender_blue">#2563A8</color>
+</resources>
