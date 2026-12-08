@@ -6,8 +6,8 @@ import android.widget.ArrayAdapter;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.dastak.app.controller.CachingResourceProxy;
 import com.dastak.app.controller.Callback;
-import com.dastak.app.controller.ResourceController;
 import com.dastak.app.databinding.ActivityPublishArticleBinding;
 import com.dastak.app.model.ResourceArticle;
 import com.dastak.app.model.Topics;
@@ -26,7 +26,7 @@ public class PublishArticleActivity extends AppCompatActivity {
     };
 
     private ActivityPublishArticleBinding binding;
-    private final ResourceController resourceController = ResourceController.getInstance();
+    private final CachingResourceProxy resourceProxy = CachingResourceProxy.getInstance();
     private final List<String> categoryCodes = Topics.publishCategories();
     private String selectedCategory = Topics.BANKING;
 
@@ -86,7 +86,7 @@ public class PublishArticleActivity extends AppCompatActivity {
 
         UiUtils.hideKeyboard(this);
         setLoading(true);
-        resourceController.publishArticle(title, selectedCategory, country, content,
+        resourceProxy.publishArticle(title, selectedCategory, country, content,
                 new Callback<ResourceArticle>() {
                     @Override
                     public void onSuccess(ResourceArticle result) {

@@ -49,6 +49,22 @@ public class CachingResourceProxy implements ResourceRepository {
         articleTimes.clear();
     }
 
+    public void publishArticle(String title, String category, String country, String content,
+                               final Callback<ResourceArticle> cb) {
+        realSubject.publishArticle(title, category, country, content, new Callback<ResourceArticle>() {
+            @Override
+            public void onSuccess(ResourceArticle result) {
+                invalidate();
+                cb.onSuccess(result);
+            }
+
+            @Override
+            public void onError(String message) {
+                cb.onError(message);
+            }
+        });
+    }
+
     @Override
     public void searchArticles(final String query, final String category, final String country,
                                final Callback<List<ResourceArticle>> cb) {
