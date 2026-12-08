@@ -116,4 +116,26 @@ public final class UiUtils {
         if (sameDay(millis, now - 24L * 60 * 60 * 1000)) return "Yesterday";
         return new SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(new Date(millis));
     }
+
+    /** Relative age like "Just now", "3 hours ago", "2 days ago". */
+    public static String timeAgo(Date date) {
+        if (date == null) return "";
+        long diff = Math.max(0L, System.currentTimeMillis() - date.getTime());
+        long mins = diff / 60000L;
+        if (mins < 1) return "Just now";
+        if (mins < 60) return mins + (mins == 1 ? " min ago" : " mins ago");
+        long hours = mins / 60L;
+        if (hours < 24) return hours + (hours == 1 ? " hour ago" : " hours ago");
+        long days = hours / 24L;
+        if (days < 7) return days + (days == 1 ? " day ago" : " days ago");
+        long weeks = days / 7L;
+        if (weeks < 5) return weeks + (weeks == 1 ? " week ago" : " weeks ago");
+        return new SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(date);
+    }
+
+    /** Formats a review date as "Oct 2026". */
+    public static String monthYear(Date date) {
+        if (date == null) return "";
+        return new SimpleDateFormat("MMM yyyy", Locale.getDefault()).format(date);
+    }
 }
