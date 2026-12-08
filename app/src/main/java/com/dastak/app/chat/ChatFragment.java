@@ -30,7 +30,7 @@ import java.util.List;
  * Arguments: convType ("group" or "direct"), convId, title, subtitle (see NavArgs.chat).
  */
 public class ChatFragment extends Fragment implements MessageObserver {
-    private final ChatController controller = new ChatController();
+    private final ChatController controller = ChatController.getInstance();
 
     private String convType;
     private String convId;
@@ -45,7 +45,7 @@ public class ChatFragment extends Fragment implements MessageObserver {
 
     /** Used by the Student Profile screen's Message button (ChatScreen.startDirectChat). */
     public static void startDirectChat(final Fragment from, final String otherUid, final String otherName) {
-        new ChatController().startDirectConversation(otherUid, otherName, new Callback<String>() {
+        ChatController.getInstance().startDirectConversation(otherUid, otherName, new Callback<String>() {
             @Override
             public void onSuccess(String chatId) {
                 if (!from.isAdded()) return;

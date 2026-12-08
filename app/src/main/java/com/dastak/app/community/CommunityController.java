@@ -23,7 +23,15 @@ import java.util.Map;
  *            memberCount, memberIds[], createdAt }
  */
 public class CommunityController {
+    private static CommunityController instance;
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+    private CommunityController() { }
+
+    public static synchronized CommunityController getInstance() {
+        if (instance == null) instance = new CommunityController();
+        return instance;
+    }
 
     // ---------- groups ----------
 

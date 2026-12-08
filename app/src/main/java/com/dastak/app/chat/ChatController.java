@@ -28,7 +28,15 @@ import java.util.Map;
  * Read marker  : users/{uid}/reads/{type_id}  { time }
  */
 public class ChatController {
+    private static ChatController instance;
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+    private ChatController() { }
+
+    public static synchronized ChatController getInstance() {
+        if (instance == null) instance = new ChatController();
+        return instance;
+    }
 
     public interface MessagesListener {
         void onMessages(List<Message> messages);

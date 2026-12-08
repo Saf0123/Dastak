@@ -32,7 +32,7 @@ public class StudentSearchFragment extends Fragment {
     private static final String[] INTERESTS = {ANY_INTEREST, "Cricket", "Hiking", "Food",
             "Study", "Football", "Music", "Photography", "Gaming", "Travel"};
 
-    private final CommunityController controller = new CommunityController();
+    private final CommunityController controller = CommunityController.getInstance();
 
     private TextInputEditText hometown;
     private TextInputEditText city;

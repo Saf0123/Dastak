@@ -26,7 +26,7 @@ import com.google.android.material.chip.ChipGroup;
 
 /** Screen 4: another student's profile. E-mail and ID are never loaded or shown. */
 public class StudentProfileFragment extends Fragment {
-    private final CommunityController controller = new CommunityController();
+    private final CommunityController controller = CommunityController.getInstance();
 
     private String userId;
     private Student student;

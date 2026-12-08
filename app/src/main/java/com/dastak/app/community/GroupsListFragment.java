@@ -27,7 +27,7 @@ import java.util.List;
 
 /** Screen 1: Groups List (GroupScreen.showGroups, GroupScreen.joinGroupAction). */
 public class GroupsListFragment extends Fragment {
-    private final CommunityController controller = new CommunityController();
+    private final CommunityController controller = CommunityController.getInstance();
 
     private GroupAdapter myAdapter;
     private GroupAdapter discoverAdapter;

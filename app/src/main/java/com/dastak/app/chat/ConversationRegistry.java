@@ -37,7 +37,7 @@ public class ConversationRegistry {
     }
 
     private static ConversationSubject.MessageSource defaultSource() {
-        final ChatController controller = new ChatController();
+        final ChatController controller = ChatController.getInstance();
         return (t, i, listener) -> controller.getMessages(t, i, listener)::remove;
     }
 

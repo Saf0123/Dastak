@@ -26,7 +26,7 @@ import java.util.List;
 
 /** Screen 5: Chat List (ChatScreen.showConversationList, ChatController.getConversations). */
 public class ChatListFragment extends Fragment implements MessageObserver {
-    private final ChatController controller = new ChatController();
+    private final ChatController controller = ChatController.getInstance();
 
     private ConversationAdapter adapter;
     private TextView empty;

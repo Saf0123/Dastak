@@ -227,7 +227,7 @@ public class AuthController {
         db.collection("users").document(student.getUserId()).update(update)
                 .addOnSuccessListener(v -> {
                     CurrentUser.clear();
-                    new CommunityController().autoJoinDefaultGroups(
+                    CommunityController.getInstance().autoJoinDefaultGroups(
                             student.getUserId(),
                             student.getCity(),
                             student.getUniversityName(),

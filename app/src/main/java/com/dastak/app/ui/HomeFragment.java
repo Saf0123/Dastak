@@ -35,7 +35,7 @@ public class HomeFragment extends Fragment {
     private FragmentHomeBinding binding;
     private final AuthController authController = AuthController.getInstance();
     private final ForumController forumController = ForumController.getInstance();
-    private final CommunityController communityController = new CommunityController();
+    private final CommunityController communityController = CommunityController.getInstance();
 
     private QuestionAdapter questionAdapter;
     private Student currentStudent;

@@ -24,7 +24,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 /** Screen 2: Group Details (GroupScreen.leaveGroupAction, ChatController.getGroupConversation). */
 public class GroupDetailsFragment extends Fragment {
-    private final CommunityController controller = new CommunityController();
+    private final CommunityController controller = CommunityController.getInstance();
 
     private String groupId;
     private Group group;
