@@ -1,0 +1,14 @@
+{
+  "name": "dastak-seed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Idempotent demo student seed script for Dastak Firebase project",
+  "main": "seed.js",
+  "scripts": {
+    "seed": "node seed.js",
+    "remove": "node seed.js --remove"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}
