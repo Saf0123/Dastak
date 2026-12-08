@@ -1,5 +1,6 @@
 package com.dastak.app.controller;
 
+import com.dastak.app.community.CommunityController;
 import com.dastak.app.model.Student;
 import com.dastak.app.model.StudyStatus;
 import com.dastak.app.model.University;
@@ -7,6 +8,7 @@ import com.dastak.app.model.User;
 import com.dastak.app.model.UserMapper;
 import com.dastak.app.model.VerificationStatus;
 import com.dastak.app.model.AccountStatus;
+import com.dastak.app.util.CurrentUser;
 import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.FirebaseTooManyRequestsException;
 import com.google.firebase.auth.FirebaseAuth;
@@ -209,7 +211,7 @@ public class AuthController {
                             // The security rules read the e-mail_verified flag from the ID token,
                             // so force a refresh before writing.
                             user.getIdToken(true)
-                                    .addOnSuccessListener(t -> markVerified(user.getUid(), cb))
+                                    .addOnSuccessListener(t -> markVerified(student, cb))
                                     .addOnFailureListener(e -> cb.onError(friendlyError(e)));
                         }
                         @Override public void onError(String message) { cb.onError(message); }
@@ -218,21 +220,34 @@ public class AuthController {
                 .addOnFailureListener(e -> cb.onError(friendlyError(e)));
     }
 
-    private void markVerified(String uid, final Callback<Void> cb) {
+    private void markVerified(final Student student, final Callback<Void> cb) {
         Map<String, Object> update = new HashMap<>();
         update.put("verificationStatus", VerificationStatus.VERIFIED.name());
         update.put("rejectionReason", "");
-        db.collection("users").document(uid).update(update)
+        db.collection("users").document(student.getUserId()).update(update)
                 .addOnSuccessListener(v -> {
-                    // TODO (Member B): when CommunityController.autoJoinDefaultGroups(student)
-                    // exists, call it here so the student joins the city and university groups.
-                    cb.onSuccess(null);
+                    CurrentUser.clear();
+                    new CommunityController().autoJoinDefaultGroups(
+                            student.getUserId(),
+                            student.getCity(),
+                            student.getUniversityName(),
+                            new com.dastak.app.util.Callback<Void>() {
+                                @Override public void onSuccess(Void result) {
+                                    cb.onSuccess(null);
+                                }
+                                @Override public void onError(String message) {
+                                    cb.onSuccess(null);
+                                }
+                            });
                 })
                 .addOnFailureListener(e -> cb.onError(friendlyError(e)));
     }
 
     /** Class diagram: logout(userId). */
-    public void logout() { auth.signOut(); }
+    public void logout() {
+        CurrentUser.clear();
+        auth.signOut();
+    }
 
     /** Turns Firebase exceptions into short messages for the user. */
     public static String friendlyError(Exception e) {

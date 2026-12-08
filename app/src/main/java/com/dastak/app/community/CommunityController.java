@@ -2,6 +2,7 @@ package com.dastak.app.community;
 
 import com.dastak.app.model.Group;
 import com.dastak.app.model.Student;
+import com.dastak.app.model.VerificationStatus;
 import com.dastak.app.util.Callback;
 import com.dastak.app.util.CurrentUser;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -149,14 +150,15 @@ public class CommunityController {
     public void searchStudents(final String hometown, final String city, final String interest,
                                final Callback<List<Student>> cb) {
         final String me = CurrentUser.uid();
-        db.collection("users").whereEqualTo("verificationStatus", "verified").limit(300).get()
+        db.collection("users").whereEqualTo("verificationStatus", VerificationStatus.VERIFIED.name()).limit(300).get()
                 .addOnSuccessListener(snap -> {
                     List<Student> out = new ArrayList<>();
                     for (DocumentSnapshot d : snap.getDocuments()) {
                         if (d.getId().equals(me)) continue;
                         Student s = Student.fromDoc(d);
-                        if (!containsIgnoreCase(s.hometown, hometown)) continue;
-                        if (!containsIgnoreCase(s.city, city)) continue;
+                        if (!s.isVerified()) continue;
+                        if (!containsIgnoreCase(s.getHometown(), hometown)) continue;
+                        if (!containsIgnoreCase(s.getCity(), city)) continue;
                         if (!hasInterest(s, interest)) continue;
                         out.add(s);
                     }
@@ -189,7 +191,7 @@ public class CommunityController {
 
     private static boolean hasInterest(Student s, String interest) {
         if (interest == null || interest.trim().isEmpty()) return true;
-        for (String i : s.interests) {
+        for (String i : s.getInterests()) {
             if (i != null && i.equalsIgnoreCase(interest.trim())) return true;
         }
         return false;

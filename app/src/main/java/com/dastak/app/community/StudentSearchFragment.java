@@ -63,7 +63,7 @@ public class StudentSearchFragment extends Fragment {
 
         adapter = new StudentAdapter(student -> {
             Bundle args = new Bundle();
-            args.putString(NavArgs.USER_ID, student.uid);
+            args.putString(NavArgs.USER_ID, student.getUserId());
             NavHostFragment.findNavController(this).navigate(R.id.studentProfileFragment, args);
         });
         RecyclerView list = view.findViewById(R.id.results_list);

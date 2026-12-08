@@ -13,6 +13,11 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.textfield.TextInputEditText;
 
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
+
 public final class UiUtils {
     private UiUtils() { }
 
@@ -61,5 +66,54 @@ public final class UiUtils {
 
     public static int dp(Context context, int value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);
+    }
+
+    /** "Hamza Ali" -> "HA". */
+    public static String initials(String name) {
+        if (name == null || name.trim().isEmpty()) return "?";
+        String[] parts = name.trim().split("\\s+");
+        String first = parts[0].substring(0, 1);
+        String last = parts.length > 1 ? parts[parts.length - 1].substring(0, 1) : "";
+        return (first + last).toUpperCase(Locale.getDefault());
+    }
+
+    /** 14:05 */
+    public static String clock(long millis) {
+        if (millis <= 0) return "";
+        return new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(millis));
+    }
+
+    /** Time today, weekday this week, otherwise dd/MM. Used in the chat list. */
+    public static String listTime(long millis) {
+        if (millis <= 0) return "";
+        Calendar now = Calendar.getInstance();
+        Calendar then = Calendar.getInstance();
+        then.setTimeInMillis(millis);
+        boolean sameDay = now.get(Calendar.YEAR) == then.get(Calendar.YEAR)
+                && now.get(Calendar.DAY_OF_YEAR) == then.get(Calendar.DAY_OF_YEAR);
+        if (sameDay) return clock(millis);
+        long days = (now.getTimeInMillis() - millis) / (24L * 60 * 60 * 1000);
+        if (days < 7) {
+            return new SimpleDateFormat("EEE", Locale.getDefault()).format(new Date(millis));
+        }
+        return new SimpleDateFormat("dd/MM", Locale.getDefault()).format(new Date(millis));
+    }
+
+    /** True when both times fall on the same calendar day. */
+    public static boolean sameDay(long a, long b) {
+        Calendar x = Calendar.getInstance();
+        Calendar y = Calendar.getInstance();
+        x.setTimeInMillis(a);
+        y.setTimeInMillis(b);
+        return x.get(Calendar.YEAR) == y.get(Calendar.YEAR)
+                && x.get(Calendar.DAY_OF_YEAR) == y.get(Calendar.DAY_OF_YEAR);
+    }
+
+    /** "Today", "Yesterday", otherwise "12 Nov 2026". Used for the date chip in chat. */
+    public static String dayLabel(long millis) {
+        long now = System.currentTimeMillis();
+        if (sameDay(millis, now)) return "Today";
+        if (sameDay(millis, now - 24L * 60 * 60 * 1000)) return "Yesterday";
+        return new SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(new Date(millis));
     }
 }

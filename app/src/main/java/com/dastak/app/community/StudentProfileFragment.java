@@ -66,7 +66,7 @@ public class StudentProfileFragment extends Fragment {
         view.findViewById(R.id.btn_back).setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigateUp());
         message.setOnClickListener(v -> {
-            if (student != null) ChatFragment.startDirectChat(this, student.uid, student.fullName);
+            if (student != null) ChatFragment.startDirectChat(this, student.getUserId(), student.getFullName());
         });
 
         loadProfile();
@@ -94,15 +94,15 @@ public class StudentProfileFragment extends Fragment {
     }
 
     private void showProfile() {
-        avatar.setText(UiUtils.initials(student.fullName));
-        name.setText(student.fullName);
-        university.setText(student.university);
+        avatar.setText(UiUtils.initials(student.getFullName()));
+        name.setText(student.getFullName());
+        university.setText(student.getUniversityName());
         degree.setText(student.degreeLine());
         livesIn.setText(student.livesInLine());
         hometown.setText(student.hometownLine());
 
         interests.removeAllViews();
-        for (String interest : student.interests) {
+        for (String interest : student.getInterests()) {
             Chip chip = new Chip(requireContext());
             chip.setText(interest);
             chip.setCheckable(false);
@@ -112,7 +112,7 @@ public class StudentProfileFragment extends Fragment {
             interests.addView(chip);
         }
         // No Message button on your own profile.
-        boolean isMe = student.uid != null && student.uid.equals(CurrentUser.uid());
+        boolean isMe = student.getUserId() != null && student.getUserId().equals(CurrentUser.uid());
         message.setVisibility(isMe ? View.GONE : View.VISIBLE);
     }
 }

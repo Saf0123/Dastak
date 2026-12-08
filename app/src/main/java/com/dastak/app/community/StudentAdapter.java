@@ -45,14 +45,14 @@ public class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.VH> {
     @Override
     public void onBindViewHolder(@NonNull VH h, int position) {
         final Student s = items.get(position);
-        h.initials.setText(UiUtils.initials(s.fullName));
-        h.name.setText(s.fullName);
+        h.initials.setText(UiUtils.initials(s.getFullName()));
+        h.name.setText(s.getFullName());
         h.subtitle.setText(s.searchSubtitle());
-        if (s.interests.isEmpty()) {
+        if (s.getInterests().isEmpty()) {
             h.interest.setVisibility(View.GONE);
         } else {
             h.interest.setVisibility(View.VISIBLE);
-            h.interest.setText(s.interests.get(0));
+            h.interest.setText(s.getInterests().get(0));
         }
         h.itemView.setOnClickListener(v -> listener.onOpen(s));
     }

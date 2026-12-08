@@ -14,4 +14,7 @@
     <color name="dastak_amber_tint">#FDF0D9</color>
     <color name="dastak_error_tint">#FBE9E7</color>
     <color name="white">#FFFFFF</color>
+    <!-- Aliases expected by Community & Chat XML/adapters -->
+    <color name="dastak_text">#1F2A37</color>
+    <color name="dastak_background">#F7F5F0</color>
 </resources>

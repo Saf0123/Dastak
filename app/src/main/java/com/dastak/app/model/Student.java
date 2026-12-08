@@ -1,5 +1,8 @@
 package com.dastak.app.model;
 
+import com.google.firebase.Timestamp;
+import com.google.firebase.firestore.DocumentSnapshot;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -78,5 +81,57 @@ public class Student extends User {
         String first = parts[0].substring(0, 1);
         String last = parts.length > 1 ? parts[parts.length - 1].substring(0, 1) : "";
         return (first + last).toUpperCase();
+    }
+
+    @SuppressWarnings("unchecked")
+    public static Student fromDoc(DocumentSnapshot d) {
+        String uniName = d.getString("universityName");
+        if (uniName == null) uniName = d.getString("university");
+        String deg = d.getString("degreeProgram");
+        if (deg == null) deg = d.getString("degree");
+        Long y = d.getLong("yearOfStudy");
+        if (y == null) y = d.getLong("year");
+        Timestamp ts = d.getTimestamp("createdAt");
+        Date created = ts == null ? new Date() : ts.toDate();
+        List<String> list = (List<String>) d.get("interests");
+        String name = d.getString("fullName");
+        return new Student(
+                d.getId(),
+                name == null ? "" : name,
+                null,
+                AccountStatus.from(d.getString("accountStatus")),
+                created,
+                d.getString("universityId"),
+                uniName,
+                d.getString("city"),
+                d.getString("country"),
+                orEmpty(d.getString("hometown")),
+                orEmpty(deg),
+                y == null ? 0 : y.intValue(),
+                list == null ? new ArrayList<String>() : list,
+                StudyStatus.from(d.getString("studyStatus")),
+                VerificationStatus.from(d.getString("verificationStatus")),
+                orEmpty(d.getString("rejectionReason"))
+        );
+    }
+
+    private static String orEmpty(String s) {
+        return s == null ? "" : s;
+    }
+
+    public String degreeLine() {
+        return orEmpty(degreeProgram) + (yearOfStudy > 0 ? " \u00B7 Year " + yearOfStudy : "");
+    }
+
+    public String livesInLine() {
+        return orEmpty(city) + (country == null || country.isEmpty() ? "" : ", " + country);
+    }
+
+    public String hometownLine() {
+        return orEmpty(hometown) + (hometown == null || hometown.isEmpty() ? "" : ", Pakistan");
+    }
+
+    public String searchSubtitle() {
+        return orEmpty(universityName) + (hometown == null || hometown.isEmpty() ? "" : " \u00B7 from " + hometown);
     }
 }

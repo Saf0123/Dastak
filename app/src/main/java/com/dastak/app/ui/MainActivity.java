@@ -1,26 +1,23 @@
 package com.dastak.app.ui;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
+import androidx.navigation.ui.NavigationUI;
 
-import com.dastak.app.controller.AuthController;
-import com.dastak.app.controller.Callback;
+import com.dastak.app.R;
 import com.dastak.app.databinding.ActivityMainBinding;
-import com.dastak.app.model.Student;
-import com.dastak.app.model.User;
 import com.dastak.app.util.UiUtils;
 
 /**
- * Home placeholder. The team replaces this with the real Home screen
- * (bottom navigation: Home, Groups, Chats, Q&A, Resources).
- * It shows the verification card that the real Home screen should also show.
+ * BOUNDARY - Student Home shell with 5-tab bottom navigation
+ * (Home, Groups, Chats, Q&A, Resources).
  */
 public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
-    private final AuthController authController = AuthController.getInstance();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,55 +26,27 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         UiUtils.applyInsets(binding.getRoot());
 
-        binding.profileButton.setOnClickListener(v -> startActivity(new Intent(this, ProfileActivity.class)));
-        binding.logoutButton.setOnClickListener(v -> {
-            authController.logout();
-            Intent intent = new Intent(this, LoginActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();
-        });
-    }
+        NavHostFragment host = (NavHostFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.nav_host);
+        if (host == null) return;
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        authController.loadCurrentUser(new Callback<User>() {
-            @Override public void onSuccess(User user) {
-                binding.greeting.setText("Hello, " + user.getFullName());
-                if (user instanceof Student) bindStudent((Student) user);
+        NavController navController = host.getNavController();
+        NavigationUI.setupWithNavController(binding.bottomNav, navController);
+        binding.bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_qa) {
+                UiUtils.toast(this, "Q&A screens have not been added yet.");
+                return false;
             }
-            @Override public void onError(String message) { UiUtils.toast(MainActivity.this, message); }
+            if (id == R.id.nav_resources) {
+                UiUtils.toast(this, "Resources screens have not been added yet.");
+                return false;
+            }
+            return NavigationUI.onNavDestinationSelected(item, navController);
         });
-    }
 
-    private void bindStudent(Student s) {
-        binding.statusText.setText(s.getUniversityName() + " \u00b7 " + s.getVerificationStatus().name());
-        if (s.isVerified()) {
-            binding.verifyCard.setVisibility(View.GONE);
-            return;
-        }
-        binding.verifyCard.setVisibility(View.VISIBLE);
-        final Class<?> target;
-        switch (s.getVerificationStatus()) {
-            case PENDING:
-                binding.verifyTitle.setText("Verification under review");
-                binding.verifyBody.setText("An admin is reviewing your student ID.");
-                binding.verifyButton.setText("View status");
-                target = VerificationStatusActivity.class;
-                break;
-            case REJECTED:
-                binding.verifyTitle.setText("Verification rejected");
-                binding.verifyBody.setText("See why and try again.");
-                binding.verifyButton.setText("View details");
-                target = VerificationStatusActivity.class;
-                break;
-            default:
-                binding.verifyTitle.setText("Verify your account");
-                binding.verifyBody.setText("Only verified students can chat, search and post questions.");
-                binding.verifyButton.setText("Verify now");
-                target = VerificationMethodActivity.class;
-        }
-        binding.verifyButton.setOnClickListener(v -> startActivity(new Intent(this, target)));
+        navController.addOnDestinationChangedListener((controller, destination, args) ->
+                binding.bottomNav.setVisibility(
+                        destination.getId() == R.id.chatFragment ? View.GONE : View.VISIBLE));
     }
 }
