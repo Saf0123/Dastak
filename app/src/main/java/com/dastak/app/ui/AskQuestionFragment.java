@@ -32,6 +32,8 @@ import java.util.List;
 
 /** BOUNDARY - Screen 11: Ask Question with title, details, up to 3 topics, and locked country. */
 public class AskQuestionFragment extends Fragment {
+    public static final String RESULT_QUESTION_POSTED = "question_posted";
+
     private final ForumController forumController = ForumController.getInstance();
     private final AuthController authController = AuthController.getInstance();
 
@@ -130,6 +132,7 @@ public class AskQuestionFragment extends Fragment {
                 if (!isAdded()) return;
                 setLoading(false);
                 UiUtils.toast(getContext(), "Question posted.");
+                getParentFragmentManager().setFragmentResult(RESULT_QUESTION_POSTED, new Bundle());
                 NavHostFragment.findNavController(AskQuestionFragment.this).navigateUp();
             }
 

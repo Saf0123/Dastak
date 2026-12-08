@@ -106,6 +106,11 @@ public class QuestionDetailsFragment extends Fragment {
                 ReportDialogHelper.show(getChildFragmentManager(), "ANSWER", answer.getAnswerId(),
                         answer.getAuthorName() + ": " + answer.getText(), reportCallback());
             }
+
+            @Override
+            public void onAuthorClick(Answer answer) {
+                openStudentProfile(answer.getAuthorId());
+            }
         });
         RecyclerView list = view.findViewById(R.id.answers_list);
         list.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -123,6 +128,9 @@ public class QuestionDetailsFragment extends Fragment {
 
         view.findViewById(R.id.btn_back).setOnClickListener(v ->
                 NavHostFragment.findNavController(this).navigateUp());
+        view.findViewById(R.id.author_row).setOnClickListener(v -> {
+            if (question != null) openStudentProfile(question.getAuthorId());
+        });
         view.findViewById(R.id.btn_retry).setOnClickListener(v -> loadAll());
         view.findViewById(R.id.btn_send).setOnClickListener(v -> postAnswer());
         view.findViewById(R.id.btn_report_question).setOnClickListener(v -> {
@@ -291,6 +299,13 @@ public class QuestionDetailsFragment extends Fragment {
                 UiUtils.toast(getContext(), message);
             }
         });
+    }
+
+    private void openStudentProfile(String authorId) {
+        if (authorId == null || authorId.trim().isEmpty()) return;
+        Bundle args = new Bundle();
+        args.putString(NavArgs.USER_ID, authorId);
+        NavHostFragment.findNavController(this).navigate(R.id.studentProfileFragment, args);
     }
 
     private Callback<Void> reportCallback() {

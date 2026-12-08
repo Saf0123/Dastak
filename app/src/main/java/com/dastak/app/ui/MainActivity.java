@@ -32,6 +32,11 @@ public class MainActivity extends AppCompatActivity {
 
         NavController navController = host.getNavController();
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
+        binding.bottomNav.setOnItemReselectedListener(item -> {
+            if (!navController.popBackStack(item.getItemId(), false)) {
+                NavigationUI.onNavDestinationSelected(item, navController);
+            }
+        });
 
         navController.addOnDestinationChangedListener((controller, destination, args) -> {
             int id = destination.getId();

@@ -105,11 +105,16 @@
                 android:textSize="14sp" />
 
             <LinearLayout
+                android:id="@+id/author_row"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:paddingVertical="4dp">
 
                 <TextView
                     android:id="@+id/tv_author_avatar"

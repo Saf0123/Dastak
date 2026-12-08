@@ -74,6 +74,8 @@ public class ResourceListFragment extends Fragment {
         adapter = new ResourceArticleAdapter(article -> {
             Bundle nav = new Bundle();
             nav.putString(NavArgs.ARTICLE_ID, article.getArticleId());
+            nav.putString(NavArgs.CATEGORY, category);
+            nav.putString(NavArgs.COUNTRY, country);
             NavHostFragment.findNavController(this).navigate(R.id.articleDetailsFragment, nav);
         });
         RecyclerView list = view.findViewById(R.id.articles_list);

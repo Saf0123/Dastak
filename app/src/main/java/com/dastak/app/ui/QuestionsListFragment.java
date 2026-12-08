@@ -55,11 +55,14 @@ public class QuestionsListFragment extends Fragment {
     private View errorBox;
     private TextView errorText;
     private TextView emptyText;
+    private RecyclerView questionsListView;
     private QuestionAdapter adapter;
 
     private String selectedTopic = Topics.ALL;
     private String selectedCountry = "";
     private boolean defaultCountryLoaded = false;
+    private boolean suppressFilterReload = false;
+    private boolean scrollToTopOnNextLoad = false;
     private Student currentStudent;
 
     @Nullable
@@ -86,11 +89,32 @@ public class QuestionsListFragment extends Fragment {
             args.putString(NavArgs.QUESTION_ID, q.getQuestionId());
             NavHostFragment.findNavController(this).navigate(R.id.questionDetailsFragment, args);
         });
-        RecyclerView list = view.findViewById(R.id.questions_list);
-        list.setLayoutManager(new LinearLayoutManager(requireContext()));
-        list.setAdapter(adapter);
+        questionsListView = view.findViewById(R.id.questions_list);
+        questionsListView.setLayoutManager(new LinearLayoutManager(requireContext()));
+        questionsListView.setAdapter(adapter);
 
         setupTopicChips();
+        if (defaultCountryLoaded) {
+            countryLabel.setText(selectedCountry.isEmpty() ? ALL_COUNTRIES : selectedCountry);
+        }
+
+        getParentFragmentManager().setFragmentResultListener(
+                AskQuestionFragment.RESULT_QUESTION_POSTED,
+                getViewLifecycleOwner(),
+                (key, bundle) -> {
+                    scrollToTopOnNextLoad = true;
+                    selectedTopic = Topics.ALL;
+                    if (currentStudent != null) {
+                        selectedCountry = currentStudent.getCountry() == null ? "" : currentStudent.getCountry();
+                        countryLabel.setText(selectedCountry.isEmpty() ? ALL_COUNTRIES : selectedCountry);
+                    }
+                    suppressFilterReload = true;
+                    if (searchInput.getText() != null && searchInput.getText().length() > 0) {
+                        searchInput.setText("");
+                    }
+                    selectTopicChip(Topics.ALL);
+                    suppressFilterReload = false;
+                });
 
         view.findViewById(R.id.btn_country).setOnClickListener(v -> showCountryPicker());
         view.findViewById(R.id.btn_retry).setOnClickListener(v -> loadQuestions());
@@ -107,7 +131,7 @@ public class QuestionsListFragment extends Fragment {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) { }
             @Override public void afterTextChanged(Editable s) {
-                if (defaultCountryLoaded) loadQuestions();
+                if (defaultCountryLoaded && !suppressFilterReload) loadQuestions();
             }
         });
     }
@@ -154,7 +178,7 @@ public class QuestionsListFragment extends Fragment {
             chip.setChipStrokeWidth(UiUtils.dp(requireContext(), 1));
             chip.setTextColor(ContextCompat.getColorStateList(requireContext(), R.color.cm_chip_text));
             chip.setTag(code);
-            if (Topics.ALL.equals(code)) chip.setChecked(true);
+            if (selectedTopic.equals(code)) chip.setChecked(true);
             topicChips.addView(chip);
         }
         topicChips.setOnCheckedStateChangeListener((group, checkedIds) -> {
@@ -162,9 +186,19 @@ public class QuestionsListFragment extends Fragment {
             View checked = group.findViewById(checkedIds.get(0));
             if (checked != null && checked.getTag() instanceof String) {
                 selectedTopic = (String) checked.getTag();
-                loadQuestions();
+                if (!suppressFilterReload) loadQuestions();
             }
         });
+    }
+
+    private void selectTopicChip(String code) {
+        for (int i = 0; i < topicChips.getChildCount(); i++) {
+            View child = topicChips.getChildAt(i);
+            if (child instanceof Chip && code.equals(child.getTag())) {
+                ((Chip) child).setChecked(true);
+                return;
+            }
+        }
     }
 
     private void showCountryPicker() {
@@ -201,6 +235,10 @@ public class QuestionsListFragment extends Fragment {
                         progress.setVisibility(View.GONE);
                         adapter.submit(result);
                         emptyText.setVisibility(result.isEmpty() ? View.VISIBLE : View.GONE);
+                        if (scrollToTopOnNextLoad) {
+                            scrollToTopOnNextLoad = false;
+                            questionsListView.scrollToPosition(0);
+                        }
                     }
 
                     @Override

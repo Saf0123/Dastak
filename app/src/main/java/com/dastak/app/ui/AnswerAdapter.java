@@ -24,6 +24,7 @@ public class AnswerAdapter extends RecyclerView.Adapter<AnswerAdapter.VH> {
         void onUpvote(Answer answer);
         void onAccept(Answer answer);
         void onReport(Answer answer);
+        void onAuthorClick(Answer answer);
     }
 
     private final List<Answer> items = new ArrayList<>();
@@ -68,6 +69,13 @@ public class AnswerAdapter extends RecyclerView.Adapter<AnswerAdapter.VH> {
         h.acceptedBadge.setVisibility(a.isAccepted() ? View.VISIBLE : View.GONE);
         h.acceptBtn.setVisibility(isQuestionAuthor && !a.isAccepted() ? View.VISIBLE : View.GONE);
 
+        View.OnClickListener authorClick = v -> {
+            if (a.getAuthorId() != null && !a.getAuthorId().isEmpty()) {
+                listener.onAuthorClick(a);
+            }
+        };
+        h.avatar.setOnClickListener(authorClick);
+        h.author.setOnClickListener(authorClick);
         h.upvoteBtn.setOnClickListener(v -> listener.onUpvote(a));
         h.acceptBtn.setOnClickListener(v -> listener.onAccept(a));
         h.flagBtn.setOnClickListener(v -> listener.onReport(a));

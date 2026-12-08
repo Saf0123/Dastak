@@ -106,10 +106,16 @@ public class ResourceHubFragment extends Fragment {
         articleAdapter = new ResourceArticleAdapter(article -> {
             Bundle args = new Bundle();
             args.putString(NavArgs.ARTICLE_ID, article.getArticleId());
+            args.putString(NavArgs.CATEGORY, article.getCategory());
+            args.putString(NavArgs.COUNTRY, article.getCountry());
             NavHostFragment.findNavController(this).navigate(R.id.articleDetailsFragment, args);
         });
         searchResultsList.setLayoutManager(new LinearLayoutManager(requireContext()));
         searchResultsList.setAdapter(articleAdapter);
+
+        if (defaultCountryLoaded) {
+            countryLabel.setText(selectedCountry.isEmpty() ? ALL_COUNTRIES : selectedCountry);
+        }
 
         view.findViewById(R.id.btn_country).setOnClickListener(v -> showCountryPicker());
         view.findViewById(R.id.btn_retry).setOnClickListener(v -> loadGuides());
