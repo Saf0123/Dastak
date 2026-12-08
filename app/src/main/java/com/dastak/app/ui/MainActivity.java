@@ -32,6 +32,15 @@ public class MainActivity extends AppCompatActivity {
 
         NavController navController = host.getNavController();
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
+        binding.bottomNav.setOnItemSelectedListener(item -> {
+            if (item.getItemId() == R.id.homeFragment) {
+                if (!navController.popBackStack(R.id.homeFragment, false)) {
+                    return NavigationUI.onNavDestinationSelected(item, navController);
+                }
+                return true;
+            }
+            return NavigationUI.onNavDestinationSelected(item, navController);
+        });
         binding.bottomNav.setOnItemReselectedListener(item -> {
             if (!navController.popBackStack(item.getItemId(), false)) {
                 NavigationUI.onNavDestinationSelected(item, navController);
@@ -39,12 +48,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         navController.addOnDestinationChangedListener((controller, destination, args) -> {
-            int id = destination.getId();
-            boolean hideBar = id == R.id.chatFragment
-                    || id == R.id.questionDetailsFragment
-                    || id == R.id.askQuestionFragment
-                    || id == R.id.resourceListFragment
-                    || id == R.id.articleDetailsFragment;
+            boolean hideBar = destination.getId() == R.id.chatFragment;
             binding.bottomNav.setVisibility(hideBar ? View.GONE : View.VISIBLE);
         });
     }

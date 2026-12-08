@@ -26,6 +26,7 @@ import com.dastak.app.model.User;
 import com.dastak.app.state.AccountState;
 import com.dastak.app.util.NavArgs;
 import com.dastak.app.util.UiUtils;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -75,13 +76,13 @@ public class HomeFragment extends Fragment {
         });
 
         binding.cardResources.setOnClickListener(v ->
-                NavHostFragment.findNavController(this).navigate(R.id.resourceHubFragment));
+                openTab(R.id.resourceHubFragment));
 
         binding.btnSeeAllGroups.setOnClickListener(v ->
-                NavHostFragment.findNavController(this).navigate(R.id.groupsListFragment));
+                openTab(R.id.groupsListFragment));
 
         binding.btnSeeAllQuestions.setOnClickListener(v ->
-                NavHostFragment.findNavController(this).navigate(R.id.questionsListFragment));
+                openTab(R.id.questionsListFragment));
 
         binding.logoutButton.setOnClickListener(v -> {
             authController.logout();
@@ -181,6 +182,15 @@ public class HomeFragment extends Fragment {
                 binding.tvNoGroups.setVisibility(View.VISIBLE);
             }
         });
+    }
+
+    private void openTab(int tabId) {
+        BottomNavigationView nav = requireActivity().findViewById(R.id.bottom_nav);
+        if (nav != null) {
+            nav.setSelectedItemId(tabId);
+        } else {
+            NavHostFragment.findNavController(this).navigate(tabId);
+        }
     }
 
     private void openGroup(Group g) {
