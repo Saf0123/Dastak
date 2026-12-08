@@ -37,6 +37,8 @@
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.MainActivity" android:exported="false" />
         <activity android:name=".ui.AdminDashboardActivity" android:exported="false" />
+        <activity android:name=".ui.PublishArticleActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
