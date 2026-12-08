@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
 import android.net.Uri;
 import android.util.Base64;
+import android.util.Log;
 
 import androidx.exifinterface.media.ExifInterface;
 
@@ -46,7 +47,9 @@ public final class ImageUtils {
             if (orientation == ExifInterface.ORIENTATION_ROTATE_90) degrees = 90;
             else if (orientation == ExifInterface.ORIENTATION_ROTATE_180) degrees = 180;
             else if (orientation == ExifInterface.ORIENTATION_ROTATE_270) degrees = 270;
-        } catch (IOException ignored) { }
+        } catch (IOException e) {
+            Log.w("Dastak", "Failed to read EXIF orientation", e);
+        }
         if (degrees != 0) {
             Matrix matrix = new Matrix();
             matrix.postRotate(degrees);

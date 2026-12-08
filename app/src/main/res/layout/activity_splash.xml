@@ -80,6 +80,16 @@
                 android:textColor="@color/dastak_bg"
                 android:textSize="14sp" />
         </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/retryButton"
+            style="@style/Widget.Dastak.Button.Outlined"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:paddingHorizontal="28dp"
+            android:text="Retry"
+            android:visibility="gone" />
     </LinearLayout>
 
     <!-- White light that floods the screen at the end of the zoom -->

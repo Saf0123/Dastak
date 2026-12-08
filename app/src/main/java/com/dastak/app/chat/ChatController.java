@@ -1,5 +1,7 @@
 package com.dastak.app.chat;
 
+import android.util.Log;
+
 import com.dastak.app.model.Conversation;
 import com.dastak.app.model.Message;
 import com.dastak.app.util.Callback;
@@ -242,7 +244,8 @@ public class ChatController {
 
                 conv.collection("messages").add(msg)
                         .addOnSuccessListener(r -> {
-                            conv.update(parent);
+                            conv.update(parent).addOnFailureListener(err ->
+                                    Log.w("Dastak", "Failed to update conversation preview for " + type + "/" + id, err));
                             cb.onSuccess(null);
                         })
                         .addOnFailureListener(e -> cb.onError(e.getMessage()));
@@ -262,7 +265,9 @@ public class ChatController {
         Map<String, Object> data = new HashMap<>();
         data.put("time", FieldValue.serverTimestamp());
         db.collection("users").document(uid).collection("reads")
-                .document(type + "_" + id).set(data);
+                .document(type + "_" + id).set(data)
+                .addOnFailureListener(err ->
+                        Log.w("Dastak", "Failed to mark conversation read: " + type + "_" + id, err));
     }
 
     /**

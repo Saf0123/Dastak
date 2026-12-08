@@ -107,6 +107,12 @@ public class EmailVerificationActivity extends AppCompatActivity {
                         setLoading(false);
                         UiUtils.toast(EmailVerificationActivity.this, message);
                     }
+                }, new Callback<String>() {
+                    @Override public void onSuccess(String warning) {
+                        UiUtils.toast(EmailVerificationActivity.this,
+                                "Verified, but could not join default groups: " + warning);
+                    }
+                    @Override public void onError(String m) { }
                 });
             }
             @Override public void onError(String message) {
