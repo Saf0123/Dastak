@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/dastak_bg"
@@ -278,26 +279,37 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
+            android:baselineAligned="false"
             android:orientation="horizontal"
             android:visibility="gone">
 
             <LinearLayout
                 android:id="@+id/groupCard1"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:background="@drawable/cm_bg_header"
+                android:background="@drawable/bg_group_card_green"
                 android:clickable="true"
                 android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:minHeight="116dp"
                 android:orientation="vertical"
                 android:padding="14dp">
 
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="Group"
-                    android:src="@drawable/ic_pin" />
+                <FrameLayout
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_pill_amber_solid">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Group"
+                        android:src="@drawable/ic_pin"
+                        app:tint="@color/dastak_green" />
+                </FrameLayout>
 
                 <TextView
                     android:id="@+id/groupTitle1"
@@ -306,7 +318,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:ellipsize="end"
-                    android:maxLines="1"
+                    android:maxLines="2"
+                    android:minLines="2"
                     android:textColor="@color/white" />
 
                 <TextView
@@ -314,28 +327,40 @@
                     style="@style/Text.Dastak.Caption"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:textColor="@color/dastak_tint" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/groupCard2"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/qa_bg_card"
                 android:clickable="true"
                 android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:minHeight="116dp"
                 android:orientation="vertical"
                 android:padding="14dp"
                 android:visibility="invisible">
 
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="Group"
-                    android:src="@drawable/ic_school" />
+                <FrameLayout
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_circle_tint">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Group"
+                        android:src="@drawable/ic_school"
+                        app:tint="@color/dastak_green" />
+                </FrameLayout>
 
                 <TextView
                     android:id="@+id/groupTitle2"
@@ -344,14 +369,17 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:ellipsize="end"
-                    android:maxLines="1" />
+                    android:maxLines="2"
+                    android:minLines="2" />
 
                 <TextView
                     android:id="@+id/groupMeta2"
                     style="@style/Text.Dastak.Caption"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp" />
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:maxLines="1" />
             </LinearLayout>
         </LinearLayout>
 
