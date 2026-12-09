@@ -45,4 +45,40 @@
         android:name="com.dastak.app.chat.ChatFragment"
         android:label="Chat"
         tools:layout="@layout/fragment_chat" />
+
+    <fragment
+        android:id="@+id/questionsListFragment"
+        android:name="com.dastak.app.ui.QuestionsListFragment"
+        android:label="Q&amp;A"
+        tools:layout="@layout/fragment_questions_list" />
+
+    <fragment
+        android:id="@+id/questionDetailsFragment"
+        android:name="com.dastak.app.ui.QuestionDetailsFragment"
+        android:label="Question"
+        tools:layout="@layout/fragment_question_details" />
+
+    <fragment
+        android:id="@+id/askQuestionFragment"
+        android:name="com.dastak.app.ui.AskQuestionFragment"
+        android:label="Ask a question"
+        tools:layout="@layout/fragment_ask_question" />
+
+    <fragment
+        android:id="@+id/resourceHubFragment"
+        android:name="com.dastak.app.ui.ResourceHubFragment"
+        android:label="Resources"
+        tools:layout="@layout/fragment_resource_hub" />
+
+    <fragment
+        android:id="@+id/resourceListFragment"
+        android:name="com.dastak.app.ui.ResourceListFragment"
+        android:label="Guides"
+        tools:layout="@layout/fragment_resource_list" />
+
+    <fragment
+        android:id="@+id/articleDetailsFragment"
+        android:name="com.dastak.app.ui.ArticleDetailsFragment"
+        android:label="Article"
+        tools:layout="@layout/fragment_article_details" />
 </navigation>

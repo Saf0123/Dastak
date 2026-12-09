@@ -32,21 +32,15 @@ public class MainActivity extends AppCompatActivity {
 
         NavController navController = host.getNavController();
         NavigationUI.setupWithNavController(binding.bottomNav, navController);
-        binding.bottomNav.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-            if (id == R.id.nav_qa) {
-                UiUtils.toast(this, "Q&A screens have not been added yet.");
-                return false;
-            }
-            if (id == R.id.nav_resources) {
-                UiUtils.toast(this, "Resources screens have not been added yet.");
-                return false;
-            }
-            return NavigationUI.onNavDestinationSelected(item, navController);
-        });
 
-        navController.addOnDestinationChangedListener((controller, destination, args) ->
-                binding.bottomNav.setVisibility(
-                        destination.getId() == R.id.chatFragment ? View.GONE : View.VISIBLE));
+        navController.addOnDestinationChangedListener((controller, destination, args) -> {
+            int id = destination.getId();
+            boolean hideBar = id == R.id.chatFragment
+                    || id == R.id.questionDetailsFragment
+                    || id == R.id.askQuestionFragment
+                    || id == R.id.resourceListFragment
+                    || id == R.id.articleDetailsFragment;
+            binding.bottomNav.setVisibility(hideBar ? View.GONE : View.VISIBLE);
+        });
     }
 }

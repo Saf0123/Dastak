@@ -10,6 +10,10 @@ public final class NavArgs {
     public static final String CONV_ID = "convId";
     public static final String TITLE = "title";
     public static final String SUBTITLE = "subtitle";
+    public static final String QUESTION_ID = "questionId";
+    public static final String CATEGORY = "category";
+    public static final String COUNTRY = "country";
+    public static final String ARTICLE_ID = "articleId";
 
     private NavArgs() {
     }

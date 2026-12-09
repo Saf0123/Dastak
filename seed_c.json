@@ -1,0 +1,179 @@
+{
+  "questions": {
+    "q_uk_visa_work": {
+      "title": "Can I work part-time on a student visa?",
+      "details": "I am starting my BSc in Manchester in September and want to know how many hours per week international students are allowed to work during term time.",
+      "topics": ["VISA", "JOBS"],
+      "country": "United Kingdom",
+      "authorId": "seed_student_1",
+      "authorName": "Usman Tariq",
+      "createdAt": "2026-12-06T10:00:00Z",
+      "answerCount": 2,
+      "resolved": true,
+      "acceptedAnswerId": "a_uk_visa_1",
+      "hidden": false
+    },
+    "q_uk_bank_account": {
+      "title": "What's the easiest way to open a student bank account?",
+      "details": "I am arriving in Manchester next week. Which documents do I need, and how long does it usually take?",
+      "topics": ["BANKING"],
+      "country": "United Kingdom",
+      "authorId": "seed_student_2",
+      "authorName": "Ayesha Khan",
+      "createdAt": "2026-12-05T14:30:00Z",
+      "answerCount": 2,
+      "resolved": false,
+      "acceptedAnswerId": "",
+      "hidden": false
+    },
+    "q_ca_housing": {
+      "title": "Should I book university residence or off-campus housing in Toronto?",
+      "details": "Comparing first-year meal plans and transit costs for winter semester.",
+      "topics": ["HOUSING", "GENERAL"],
+      "country": "Canada",
+      "authorId": "seed_student_3",
+      "authorName": "Maryam Siddiqui",
+      "createdAt": "2026-12-03T09:15:00Z",
+      "answerCount": 0,
+      "resolved": false,
+      "acceptedAnswerId": "",
+      "hidden": false
+    }
+  },
+  "answers": {
+    "a_uk_visa_1": {
+      "questionId": "q_uk_visa_work",
+      "authorId": "seed_student_4",
+      "authorName": "Hamza Ali",
+      "authorVerified": true,
+      "text": "Most full-time degree students on a UK Student route visa can work up to 20 hours per week during term time and full-time during official vacations. Always check your eVisa share code conditions.",
+      "createdAt": "2026-12-06T12:00:00Z",
+      "upvotes": 8,
+      "upvotedBy": ["seed_student_1", "seed_student_2"],
+      "accepted": true,
+      "hidden": false
+    },
+    "a_uk_visa_2": {
+      "questionId": "q_uk_visa_work",
+      "authorId": "seed_student_3",
+      "authorName": "Maryam Siddiqui",
+      "authorVerified": true,
+      "text": "Keep a copy of your university term-dates calendar so your employer can verify holiday hours.",
+      "createdAt": "2026-12-06T16:20:00Z",
+      "upvotes": 3,
+      "upvotedBy": [],
+      "accepted": false,
+      "hidden": false
+    },
+    "a_uk_bank_1": {
+      "questionId": "q_uk_bank_account",
+      "authorId": "seed_student_4",
+      "authorName": "Hamza Ali",
+      "authorVerified": true,
+      "text": "Most UK banks open a student account with your passport, visa/eVisa share code, and a bank letter from your university. Book an appointment early.",
+      "createdAt": "2026-12-05T16:00:00Z",
+      "upvotes": 5,
+      "upvotedBy": [],
+      "accepted": false,
+      "hidden": false
+    },
+    "a_uk_bank_2": {
+      "questionId": "q_uk_bank_account",
+      "authorId": "seed_student_1",
+      "authorName": "Usman Tariq",
+      "authorVerified": true,
+      "text": "Ask your university for a bank letter first. Digital banks like Monzo are also fast once you have your UK address.",
+      "createdAt": "2026-12-05T18:10:00Z",
+      "upvotes": 2,
+      "upvotedBy": [],
+      "accepted": false,
+      "hidden": false
+    }
+  },
+  "resourceArticles": {
+    "art_uk_bank": {
+      "title": "How to open a student bank account in the UK",
+      "summary": "Documents you need, where to apply and how long it takes.",
+      "category": "BANKING",
+      "country": "United Kingdom",
+      "steps": [
+        "Ask your university for a bank letter",
+        "Book an appointment or apply online",
+        "Activate your card and set up the app"
+      ],
+      "content": "Most UK banks offer free student accounts. You can usually apply in a branch or online once you have arrived. You will need your passport, eVisa/share code, proof of UK address, and a letter from your university.",
+      "lastReviewed": "2026-10-15T00:00:00Z",
+      "authorId": "seed_admin_1"
+    },
+    "art_uk_remittance": {
+      "title": "Sending money between the UK and Pakistan",
+      "summary": "Options, typical fees and what to check first.",
+      "category": "BANKING",
+      "country": "United Kingdom",
+      "steps": [
+        "Compare exchange rates and transfer fees",
+        "Verify your sender ID with an FCA-regulated service",
+        "Keep fee receipts for university tuition records"
+      ],
+      "content": "Compare total exchange-rate spread plus transfer fees before sending tuition or living funds between Pakistan and the UK.",
+      "lastReviewed": "2025-08-10T00:00:00Z",
+      "authorId": "seed_admin_1"
+    },
+    "art_uk_visa": {
+      "title": "UK Student visa & eVisa checklist",
+      "summary": "BRP transition to eVisa, share codes and right-to-rent checks.",
+      "category": "VISA",
+      "country": "United Kingdom",
+      "steps": [
+        "Create your UKVI account before travelling",
+        "Link your passport to your eVisa",
+        "Generate a share code for your university and landlord"
+      ],
+      "content": "Keep your UKVI login up to date whenever you renew your passport or change your UK phone number.",
+      "lastReviewed": "2026-11-01T00:00:00Z",
+      "authorId": "seed_admin_1"
+    },
+    "art_uk_health": {
+      "title": "Registering with an NHS GP doctor",
+      "summary": "How to sign up at your local GP surgery after paying IHS.",
+      "category": "HEALTH",
+      "country": "United Kingdom",
+      "steps": [
+        "Find your nearest GP surgery on the NHS website",
+        "Complete the GMS1 registration form online or in person",
+        "Note down your NHS number once issued"
+      ],
+      "content": "International students who paid the Immigration Health Surcharge can register with an NHS GP free of charge.",
+      "lastReviewed": "2026-09-20T00:00:00Z",
+      "authorId": "seed_admin_1"
+    },
+    "art_uk_transport": {
+      "title": "Student railcards and city bus passes",
+      "summary": "Save a third on UK trains with a 16-25 Railcard.",
+      "category": "TRANSPORT",
+      "country": "United Kingdom",
+      "steps": [
+        "Apply for a 16-25 or Mature Student Railcard",
+        "Link your digital railcard in the Trainline or Railcard app",
+        "Check local student term bus passes via your Student Union"
+      ],
+      "content": "A 16-25 Railcard pays for itself within two or three intercity train journeys.",
+      "lastReviewed": "2026-10-05T00:00:00Z",
+      "authorId": "seed_admin_1"
+    },
+    "art_ca_work": {
+      "title": "Working part-time on a Canadian study permit",
+      "summary": "Off-campus work hour caps and getting your SIN number.",
+      "category": "JOBS",
+      "country": "Canada",
+      "steps": [
+        "Check that your study permit includes off-campus work authorization",
+        "Apply for a Social Insurance Number (SIN) at Service Canada",
+        "Track weekly hours during academic terms"
+      ],
+      "content": "You must have a valid SIN and remain enrolled full-time at a Designated Learning Institution to work off campus in Canada.",
+      "lastReviewed": "2026-11-10T00:00:00Z",
+      "authorId": "seed_admin_1"
+    }
+  }
+}

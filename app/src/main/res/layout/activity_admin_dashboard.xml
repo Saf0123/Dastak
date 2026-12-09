@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/dastak_bg"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="20dp">
 
     <TextView
         android:id="@+id/adminGreeting"
@@ -22,13 +21,22 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:gravity="center"
-        android:text="Placeholder - built in Phase 5." />
+        android:text="Manage guides and administration." />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/publishArticleButton"
+        style="@style/Widget.Dastak.Button"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="28dp"
+        android:text="Publish article"
+        android:visibility="gone" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/adminLogoutButton"
         style="@style/Widget.Dastak.Button.Danger"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="14dp"
         android:text="Log out" />
 </LinearLayout>

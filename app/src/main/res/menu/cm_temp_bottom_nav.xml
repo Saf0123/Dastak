@@ -13,11 +13,11 @@
         android:icon="@drawable/ic_chat"
         android:title="Chats" />
     <item
-        android:id="@+id/nav_qa"
+        android:id="@+id/questionsListFragment"
         android:icon="@drawable/ic_qa"
         android:title="Q&amp;A" />
     <item
-        android:id="@+id/nav_resources"
+        android:id="@+id/resourceHubFragment"
         android:icon="@drawable/ic_book"
         android:title="Resources" />
 </menu>
