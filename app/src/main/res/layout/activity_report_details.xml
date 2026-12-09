@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -15,12 +16,13 @@
 
         <ImageButton
             android:id="@+id/backButton"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Back"
-            android:padding="8dp"
-            android:src="@drawable/ic_back" />
+            android:padding="10dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/dastak_ink" />
 
         <TextView
             style="@style/Text.Dastak.SectionHeading"
@@ -31,16 +33,22 @@
             android:text="Report details" />
 
         <View
-            android:layout_width="40dp"
-            android:layout_height="40dp" />
+            android:layout_width="44dp"
+            android:layout_height="44dp" />
     </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/dastak_border" />
 
     <ProgressBar
         android:id="@+id/progress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="20dp"
+        android:indeterminateTint="@color/dastak_green"
         android:visibility="gone" />
 
     <LinearLayout
@@ -48,11 +56,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="14dp"
         android:background="@drawable/bg_card_error"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="12dp"
+        android:padding="14dp"
         android:visibility="gone">
 
         <TextView
@@ -89,68 +97,74 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/targetTypePill"
-                    style="@style/Text.Dastak.Label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_pill_tint"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="4dp"
-                    android:textColor="@color/dastak_green" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
-
-                <TextView
-                    android:id="@+id/statusPill"
-                    style="@style/Text.Dastak.Label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_pill_amber"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="4dp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
                 android:background="@drawable/bg_card"
                 android:orientation="vertical"
                 android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/targetTypePill"
+                        style="@style/Text.Dastak.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_tint"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="4dp"
+                        android:textColor="@color/dastak_green" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/statusPill"
+                        style="@style/Text.Dastak.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_amber"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="4dp" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/reasonText"
                     style="@style/Text.Dastak.CardTitle"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="10dp"
+                    android:background="@color/dastak_border" />
 
                 <TextView
                     android:id="@+id/reporterText"
                     style="@style/Text.Dastak.Caption"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp" />
+                    android:layout_height="wrap_content" />
 
                 <TextView
                     android:id="@+id/authorText"
                     style="@style/Text.Dastak.Caption"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp" />
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/dastak_ink" />
             </LinearLayout>
 
             <TextView
-                style="@style/Text.Dastak.Heading"
+                style="@style/Text.Dastak.SectionHeading"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="20dp"
                 android:text="Reported content" />
 
             <LinearLayout
@@ -158,7 +172,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="@drawable/bg_card_amber"
+                android:background="@drawable/bg_card_amber_outline"
                 android:orientation="vertical"
                 android:padding="14dp"
                 android:visibility="gone">
@@ -184,21 +198,26 @@
                     style="@style/Text.Dastak.CardTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="6dp"
+                    android:layout_marginBottom="8dp"
                     android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/contentBodyText"
                     style="@style/Text.Dastak.BodyText"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_tint"
+                    android:padding="12dp" />
 
                 <TextView
                     android:id="@+id/hiddenStateText"
-                    style="@style/Text.Dastak.Label"
+                    style="@style/Text.Dastak.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_card_error"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
                     android:text="Already hidden"
                     android:textColor="@color/dastak_error"
                     android:visibility="gone" />
@@ -236,6 +255,13 @@
                 android:layout_marginTop="20dp"
                 android:orientation="vertical">
 
+                <TextView
+                    style="@style/Text.Dastak.SectionHeading"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="Moderation action" />
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/dismissButton"
                     style="@style/Widget.Dastak.Button.Outlined"
@@ -249,7 +275,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginTop="10dp"
-                    android:text="Resolve (hide content)" />
+                    android:text="Resolve (hide content)"
+                    app:icon="@drawable/ic_check_mark"
+                    app:iconGravity="textStart"
+                    app:iconTint="@color/white" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/removeSuspendButton"
@@ -257,7 +286,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginTop="10dp"
-                    android:text="Remove and suspend author" />
+                    android:text="Remove and suspend author"
+                    app:icon="@drawable/ic_cancel"
+                    app:iconGravity="textStart"
+                    app:iconTint="@color/dastak_error" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

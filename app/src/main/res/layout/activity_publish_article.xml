@@ -16,12 +16,13 @@
 
         <ImageButton
             android:id="@+id/backButton"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Back"
-            android:padding="8dp"
-            android:src="@drawable/ic_back" />
+            android:padding="10dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/dastak_ink" />
 
         <TextView
             style="@style/Text.Dastak.SectionHeading"
@@ -32,9 +33,14 @@
             android:text="Publish article" />
 
         <View
-            android:layout_width="40dp"
-            android:layout_height="40dp" />
+            android:layout_width="44dp"
+            android:layout_height="44dp" />
     </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/dastak_border" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -45,132 +51,145 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="20dp"
-            android:paddingBottom="24dp">
+            android:padding="20dp">
 
-            <TextView
-                style="@style/Text.Dastak.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Title" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/titleLayout"
-                style="@style/Widget.Dastak.TextInput"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp">
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/titleInput"
+                <TextView
+                    style="@style/Text.Dastak.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Title" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/titleLayout"
+                    style="@style/Widget.Dastak.TextInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="How to open a student bank account"
-                    android:inputType="textCapSentences"
-                    android:singleLine="true"
-                    android:textAppearance="@style/Text.Dastak.Input" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_marginTop="6dp"
+                    app:startIconDrawable="@drawable/ic_book">
 
-            <TextView
-                style="@style/Text.Dastak.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Category" />
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/titleInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="How to open a student bank account"
+                        android:inputType="textCapSentences"
+                        android:singleLine="true"
+                        android:textAppearance="@style/Text.Dastak.Input" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/categoryLayout"
-                style="@style/Widget.Dastak.TextInput.Dropdown"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp">
+                <TextView
+                    style="@style/Text.Dastak.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Category" />
 
-                <AutoCompleteTextView
-                    android:id="@+id/categoryInput"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/categoryLayout"
+                    style="@style/Widget.Dastak.TextInput.Dropdown"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:inputType="none"
-                    android:paddingHorizontal="14dp"
-                    android:textAppearance="@style/Text.Dastak.Input"
-                    android:textColor="@color/dastak_ink" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp">
 
-            <TextView
-                style="@style/Text.Dastak.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Country" />
+                    <AutoCompleteTextView
+                        android:id="@+id/categoryInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:inputType="none"
+                        android:paddingHorizontal="14dp"
+                        android:textAppearance="@style/Text.Dastak.Input"
+                        android:textColor="@color/dastak_ink" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/countryLayout"
-                style="@style/Widget.Dastak.TextInput.Dropdown"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                app:startIconDrawable="@drawable/ic_pin">
+                <TextView
+                    style="@style/Text.Dastak.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Country" />
 
-                <AutoCompleteTextView
-                    android:id="@+id/countryInput"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/countryLayout"
+                    style="@style/Widget.Dastak.TextInput.Dropdown"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:inputType="none"
-                    android:textAppearance="@style/Text.Dastak.Input"
-                    android:textColor="@color/dastak_ink" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    app:startIconDrawable="@drawable/ic_pin">
 
-            <TextView
-                style="@style/Text.Dastak.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Content" />
+                    <AutoCompleteTextView
+                        android:id="@+id/countryInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:inputType="none"
+                        android:textAppearance="@style/Text.Dastak.Input"
+                        android:textColor="@color/dastak_ink" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/contentLayout"
-                style="@style/Widget.Dastak.TextInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp">
+                <TextView
+                    style="@style/Text.Dastak.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Content" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/contentInput"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/contentLayout"
+                    style="@style/Widget.Dastak.TextInput"
                     android:layout_width="match_parent"
-                    android:layout_height="160dp"
-                    android:gravity="top|start"
-                    android:hint="Write practical steps and official links..."
-                    android:inputType="textCapSentences|textMultiLine"
-                    android:textAppearance="@style/Text.Dastak.Input" />
-            </com.google.android.material.textfield.TextInputLayout>
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/contentInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="168dp"
+                        android:gravity="top|start"
+                        android:hint="Write practical steps and official links..."
+                        android:inputType="textCapSentences|textMultiLine"
+                        android:textAppearance="@style/Text.Dastak.Input" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
+                android:background="@drawable/bg_card_tint"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:padding="12dp">
 
                 <ImageView
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:contentDescription="Reviewed date"
-                    android:src="@drawable/ic_clock" />
+                    android:src="@drawable/ic_clock"
+                    app:tint="@color/dastak_green" />
 
                 <TextView
                     android:id="@+id/reviewDateHint"
                     style="@style/Text.Dastak.Caption"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp" />
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:textColor="@color/dastak_ink" />
             </LinearLayout>
 
             <ProgressBar
                 android:id="@+id/progress"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="14dp"
+                android:indeterminateTint="@color/dastak_green"
                 android:visibility="gone" />
 
             <com.google.android.material.button.MaterialButton
@@ -178,8 +197,11 @@
                 style="@style/Widget.Dastak.Button"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:layout_marginTop="20dp"
-                android:text="Publish article" />
+                android:layout_marginTop="18dp"
+                android:text="Publish article"
+                app:icon="@drawable/ic_check_mark"
+                app:iconGravity="textStart"
+                app:iconTint="@color/white" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

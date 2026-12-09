@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -15,12 +16,13 @@
 
         <ImageButton
             android:id="@+id/backButton"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Back"
-            android:padding="8dp"
-            android:src="@drawable/ic_back" />
+            android:padding="10dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/dastak_ink" />
 
         <TextView
             style="@style/Text.Dastak.SectionHeading"
@@ -31,16 +33,22 @@
             android:text="Create group" />
 
         <View
-            android:layout_width="40dp"
-            android:layout_height="40dp" />
+            android:layout_width="44dp"
+            android:layout_height="44dp" />
     </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/dastak_border" />
 
     <ProgressBar
         android:id="@+id/progress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="14dp"
+        android:indeterminateTint="@color/dastak_green"
         android:visibility="gone" />
 
     <LinearLayout
@@ -48,11 +56,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
         android:background="@drawable/bg_card_error"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="12dp"
+        android:padding="14dp"
         android:visibility="gone">
 
         <TextView
@@ -77,11 +85,13 @@
         style="@style/Text.Dastak.BodyText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_card_amber_outline"
         android:gravity="center"
-        android:paddingHorizontal="20dp"
-        android:paddingVertical="12dp"
+        android:padding="14dp"
         android:text="No universities found in Firestore yet. Add universities before creating City or University groups."
-        android:textColor="@color/dastak_muted"
+        android:textColor="@color/dastak_ink"
         android:visibility="gone" />
 
     <ScrollView
@@ -94,166 +104,178 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="20dp"
-            android:paddingBottom="24dp">
-
-            <TextView
-                style="@style/Text.Dastak.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Group type" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/typeLayout"
-                style="@style/Widget.Dastak.TextInput.Dropdown"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp">
-
-                <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                    android:id="@+id/typeInput"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="none"
-                    android:textAppearance="@style/Text.Dastak.Input" />
-            </com.google.android.material.textfield.TextInputLayout>
+            android:padding="20dp">
 
             <LinearLayout
-                android:id="@+id/matchKeySection"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="16dp">
 
                 <TextView
-                    android:id="@+id/matchKeyLabel"
+                    style="@style/Text.Dastak.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Group type" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/typeLayout"
+                    style="@style/Widget.Dastak.TextInput.Dropdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    app:startIconDrawable="@drawable/ic_group">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/typeInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:textAppearance="@style/Text.Dastak.Input" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout
+                    android:id="@+id/matchKeySection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/matchKeyLabel"
+                        style="@style/Text.Dastak.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="Target city (for auto-join matching)" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/matchKeyLayout"
+                        style="@style/Widget.Dastak.TextInput.Dropdown"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        app:startIconDrawable="@drawable/ic_school">
+
+                        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                            android:id="@+id/matchKeyInput"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Select from universities"
+                            android:inputType="none"
+                            android:textAppearance="@style/Text.Dastak.Input" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <TextView
                     style="@style/Text.Dastak.Label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Target city (for auto-join matching)" />
+                    android:text="Group name" />
 
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/matchKeyLayout"
-                    style="@style/Widget.Dastak.TextInput.Dropdown"
+                    android:id="@+id/nameLayout"
+                    style="@style/Widget.Dastak.TextInput"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp">
 
-                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                        android:id="@+id/matchKeyInput"
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/nameInput"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:hint="Select from universities"
-                        android:inputType="none"
+                        android:hint="e.g. London Pakistani Students"
+                        android:inputType="textCapWords"
+                        android:singleLine="true"
+                        android:textAppearance="@style/Text.Dastak.Input" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    style="@style/Text.Dastak.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Location / City" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/locationLayout"
+                    style="@style/Widget.Dastak.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    app:startIconDrawable="@drawable/ic_pin">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/locationInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="e.g. London"
+                        android:inputType="textCapWords"
+                        android:singleLine="true"
+                        android:textAppearance="@style/Text.Dastak.Input" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    style="@style/Text.Dastak.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Country" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/countryLayout"
+                    style="@style/Widget.Dastak.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/countryInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="e.g. United Kingdom"
+                        android:inputType="textCapWords"
+                        android:singleLine="true"
+                        android:textAppearance="@style/Text.Dastak.Input" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    style="@style/Text.Dastak.Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Description" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/descriptionLayout"
+                    style="@style/Widget.Dastak.TextInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/descriptionInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top"
+                        android:hint="Describe what this group is for..."
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:minLines="3"
                         android:textAppearance="@style/Text.Dastak.Input" />
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
-
-            <TextView
-                style="@style/Text.Dastak.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Group name" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/nameLayout"
-                style="@style/Widget.Dastak.TextInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/nameInput"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="e.g. London Pakistani Students"
-                    android:inputType="textCapWords"
-                    android:singleLine="true"
-                    android:textAppearance="@style/Text.Dastak.Input" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView
-                style="@style/Text.Dastak.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Location / City" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/locationLayout"
-                style="@style/Widget.Dastak.TextInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/locationInput"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="e.g. London"
-                    android:inputType="textCapWords"
-                    android:singleLine="true"
-                    android:textAppearance="@style/Text.Dastak.Input" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView
-                style="@style/Text.Dastak.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Country" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/countryLayout"
-                style="@style/Widget.Dastak.TextInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/countryInput"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="e.g. United Kingdom"
-                    android:inputType="textCapWords"
-                    android:singleLine="true"
-                    android:textAppearance="@style/Text.Dastak.Input" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView
-                style="@style/Text.Dastak.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Description" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/descriptionLayout"
-                style="@style/Widget.Dastak.TextInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/descriptionInput"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="top"
-                    android:hint="Describe what this group is for..."
-                    android:inputType="textMultiLine|textCapSentences"
-                    android:minLines="3"
-                    android:textAppearance="@style/Text.Dastak.Input" />
-            </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/createButton"
                 style="@style/Widget.Dastak.Button"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:layout_marginTop="24dp"
-                android:text="Create group" />
+                android:layout_marginTop="20dp"
+                android:text="Create group"
+                app:icon="@drawable/ic_add"
+                app:iconGravity="textStart"
+                app:iconTint="@color/white" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

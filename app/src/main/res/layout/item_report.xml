@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    android:background="@drawable/qa_bg_card"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_card"
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="14dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -26,15 +27,10 @@
             android:paddingVertical="3dp"
             android:textColor="@color/dastak_green" />
 
-        <TextView
-            android:id="@+id/reasonText"
-            style="@style/Text.Dastak.CardTitle"
+        <View
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:maxLines="1" />
+            android:layout_height="1dp"
+            android:layout_weight="1" />
 
         <TextView
             android:id="@+id/statusPill"
@@ -45,7 +41,24 @@
             android:paddingHorizontal="10dp"
             android:paddingVertical="3dp"
             android:textColor="@color/dastak_ink" />
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="8dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/cm_ic_chevron"
+            app:tint="@color/dastak_muted" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/reasonText"
+        style="@style/Text.Dastak.CardTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:ellipsize="end"
+        android:maxLines="1" />
 
     <TextView
         android:id="@+id/previewText"
@@ -53,13 +66,17 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        android:background="@drawable/bg_card_tint"
         android:ellipsize="end"
-        android:maxLines="2" />
+        android:maxLines="2"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp"
+        android:textColor="@color/dastak_muted" />
 
     <TextView
         android:id="@+id/timeText"
         style="@style/Text.Dastak.Caption"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp" />
+        android:layout_marginTop="8dp" />
 </LinearLayout>
