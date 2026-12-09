@@ -14,3 +14,5 @@
 .cxx
 local.properties
 tools/seed/node_modules/
+seed/serviceAccountKey.json
+seed/node_modules/

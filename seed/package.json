@@ -1,0 +1,14 @@
+{
+  "name": "dastak-demo-seed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Idempotent Firestore demo data seed script for Dastak",
+  "main": "seed.js",
+  "scripts": {
+    "seed": "node seed.js",
+    "clean": "node seed.js --clean"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}
